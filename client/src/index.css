@@ -216,6 +216,14 @@ body {
   transform: translateY(-4px);
 }
 
+#nosotros > div {
+  align-items: center;
+}
+
+#nosotros h2 {
+  max-width: 31rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
