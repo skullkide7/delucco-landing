@@ -249,27 +249,28 @@ body {
 .whatsapp-float {
   position: fixed;
   right: 1.25rem;
-  bottom: 1.25rem;
+  top: 83.333vh;
   z-index: 60;
   display: grid;
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 6.5rem;
+  height: 6.5rem;
   place-items: center;
   border-radius: 999px;
   background: #3C3D9F;
   color: white;
   box-shadow: 0 12px 28px rgb(60 61 159 / 28%);
+  transform: translateY(-50%);
   transition: transform 180ms ease, background-color 180ms ease;
 }
 
 .whatsapp-float:hover {
   background: #7F8BCB;
-  transform: translateY(-3px);
+  transform: translateY(calc(-50% - 3px));
 }
 
 .whatsapp-float svg {
-  width: 1.65rem;
-  height: 1.65rem;
+  width: 3.3rem;
+  height: 3.3rem;
 }
 
 @keyframes draw-chart {
