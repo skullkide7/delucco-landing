@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
 import {
-  ArrowDownRight,
   ArrowUpRight,
   BadgeCheck,
   BarChart3,
-  Building2,
+  Bot,
+  BriefcaseBusiness,
   Calculator,
   ChartNoAxesCombined,
   ChevronRight,
+  Code2,
+  FileCheck2,
   Menu,
-  ReceiptText,
-  ShieldCheck,
-  WalletCards,
+  Scale,
   X,
 } from "lucide-react";
 
@@ -21,57 +21,65 @@ const services = [
   {
     number: "01",
     icon: Calculator,
-    type: "Para empresas",
-    title: "Contabilidad completa",
+    tag: "Base operativa",
+    title: "Contabilidad completa y simplificada",
     description:
-      "Gestión mensual, impuestos, remuneraciones, balances y reportes para operar con claridad.",
+      "Elige el nivel de acompañamiento que tu negocio necesita: contabilidad mensual, remuneraciones, Previred, contratos, impuestos y reportes.",
   },
   {
     number: "02",
-    icon: ReceiptText,
-    type: "Para pymes",
-    title: "Contabilidad simplificada",
+    icon: BriefcaseBusiness,
+    tag: "Para comenzar",
+    title: "Creación de empresas",
     description:
-      "Registro de compras y ventas, obligaciones mensuales y acompañamiento continuo.",
+      "Constitución, inicio de actividades y configuración tributaria para partir con una base sólida.",
   },
   {
     number: "03",
-    icon: Building2,
-    type: "Para emprendedores",
-    title: "Creación de empresas",
+    icon: ChartNoAxesCombined,
+    tag: "Decisiones financieras",
+    title: "Proyecciones de flujo de caja",
     description:
-      "Constitución, inicio de actividades y configuración tributaria para comenzar bien.",
+      "Elaboración y análisis de proyecciones para anticipar escenarios, ordenar prioridades y cuidar la liquidez.",
   },
   {
     number: "04",
-    icon: WalletCards,
-    type: "Liquidez inmediata",
-    title: "Factoring",
+    icon: FileCheck2,
+    tag: "Control y confianza",
+    title: "Auditoría financiera",
     description:
-      "Anticipa tus facturas y mejora el flujo de caja para seguir avanzando.",
+      "Detecta oportunidades y fugas de caja con un análisis profesional, claro y accionable.",
   },
   {
     number: "05",
-    icon: ChartNoAxesCombined,
-    type: "Para empresas",
-    title: "Auditoría financiera",
+    icon: Scale,
+    tag: "Visión estratégica",
+    title: "Valoración de empresas",
     description:
-      "Identifica oportunidades y fugas de caja con análisis profesional y accionable.",
+      "Conoce el valor de tu empresa para vender, comprar o tomar decisiones sobre acciones y activos.",
   },
   {
     number: "06",
-    icon: ShieldCheck,
-    type: "Para empresas",
-    title: "Gestión tributaria",
+    icon: Bot,
+    tag: "Nuevas capacidades",
+    title: "Inteligencia Artificial",
     description:
-      "Regulariza contingencias y cumple con la normativa vigente con tranquilidad.",
+      "Identificamos oportunidades para automatizar tareas y convertir información en una ventaja práctica.",
+  },
+  {
+    number: "07",
+    icon: Code2,
+    tag: "Tecnología a medida",
+    title: "Programación de aplicaciones",
+    description:
+      "Diseñamos y construimos aplicaciones a medida para que tu operación trabaje mejor.",
   },
 ];
 
-const values = [
-  "Experiencia comprobada con pymes y empresas.",
-  "Atención cercana y respuestas claras.",
-  "Cumplimiento actualizado y sin riesgos evitables.",
+const principles = [
+  ["01", "Criterio", "Traducimos números complejos en decisiones concretas."],
+  ["02", "Cercanía", "Un equipo disponible, que entiende el contexto de tu negocio."],
+  ["03", "Proyección", "Ordenamos el presente para construir lo que sigue."],
 ];
 
 export default function Home() {
@@ -79,294 +87,54 @@ export default function Home() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 30);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const closeMenu = () => setMenuOpen(false);
-
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#f6f7f5] text-[#132a3c]">
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          scrolled || menuOpen
-            ? "border-b border-[#d8e0dc] bg-[#f6f7f5]/95 shadow-[0_8px_30px_rgba(19,42,60,0.06)] backdrop-blur-md"
-            : "bg-transparent"
-        }`}
-      >
-        <div className="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between px-5 lg:px-10">
+    <div className="min-h-screen overflow-x-hidden bg-[#f5f2ec] text-[#202c3b]">
+      <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled || menuOpen ? "border-b border-[#d9d2c8] bg-[#f5f2ec]/95 shadow-[0_10px_30px_rgba(32,44,59,0.06)] backdrop-blur-md" : "bg-transparent"}`}>
+        <div className="mx-auto flex h-[78px] max-w-[1320px] items-center justify-between px-5 lg:px-10">
           <a href="#inicio" aria-label="Delucco, inicio" className="flex items-center">
-            <img
-              src="/manus-storage/delucco-logo_f518a5bd.png"
-              alt="Delucco"
-              className={`h-9 w-auto object-contain transition-all ${
-                scrolled || menuOpen ? "brightness-0 saturate-100" : ""
-              }`}
-            />
+            <img src="/manus-storage/delucco-logo_f518a5bd.png" alt="Delucco" className={`h-9 w-auto object-contain ${scrolled || menuOpen ? "brightness-0" : ""}`} />
           </a>
-
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Navegación principal">
-            {[
-              ["Servicios", "#servicios"],
-              ["Quiénes somos", "#nosotros"],
-              ["Números", "#numeros"],
-            ].map(([label, href]) => (
-              <a
-                key={href}
-                href={href}
-                className={`text-[11px] font-bold uppercase tracking-[0.17em] transition-colors hover:text-[#62d7b5] ${
-                  scrolled ? "text-[#193245]" : "text-white/85"
-                }`}
-              >
-                {label}
-              </a>
+            {[["Servicios", "#servicios"], ["Nosotros", "#nosotros"], ["Números", "#numeros"]].map(([label, href]) => (
+              <a key={href} href={href} className={`text-[10px] font-extrabold uppercase tracking-[0.19em] transition-colors hover:text-[#ef6b4a] ${scrolled ? "text-[#202c3b]" : "text-white/85"}`}>{label}</a>
             ))}
-            <a
-              href="https://portal.delucco.cl"
-              target="_blank"
-              rel="noreferrer"
-              className={`rounded-full border px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.14em] transition-all hover:-translate-y-0.5 ${
-                scrolled
-                  ? "border-[#193245] text-[#193245] hover:bg-[#193245] hover:text-white"
-                  : "border-white/50 text-white hover:border-white hover:bg-white hover:text-[#193245]"
-              }`}
-            >
-              Acceso clientes
-            </a>
+            <a href="https://portal.delucco.cl" target="_blank" rel="noreferrer" className={`rounded-sm border px-4 py-2.5 text-[10px] font-extrabold uppercase tracking-[0.14em] transition-all hover:-translate-y-0.5 ${scrolled ? "border-[#202c3b] text-[#202c3b] hover:bg-[#202c3b] hover:text-white" : "border-white/50 text-white hover:bg-white hover:text-[#202c3b]"}`}>Acceso clientes</a>
           </nav>
-
-          <button
-            type="button"
-            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((open) => !open)}
-            className={`grid h-10 w-10 place-items-center rounded-full lg:hidden ${
-              scrolled || menuOpen ? "text-[#193245]" : "text-white"
-            }`}
-          >
-            {menuOpen ? <X size={22} /> : <Menu size={23} />}
-          </button>
+          <button type="button" aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)} className={`grid h-10 w-10 place-items-center lg:hidden ${scrolled || menuOpen ? "text-[#202c3b]" : "text-white"}`}>{menuOpen ? <X size={22} /> : <Menu size={23} />}</button>
         </div>
-        {menuOpen && (
-          <nav className="border-t border-[#d8e0dc] bg-[#f6f7f5] px-5 pb-6 pt-3 lg:hidden" aria-label="Menú móvil">
-            <div className="mx-auto flex max-w-[1280px] flex-col">
-              {[
-                ["Servicios", "#servicios"],
-                ["Quiénes somos", "#nosotros"],
-                ["Números", "#numeros"],
-              ].map(([label, href]) => (
-                <a
-                  key={href}
-                  href={href}
-                  onClick={closeMenu}
-                  className="border-b border-[#d8e0dc] py-4 text-sm font-semibold text-[#193245]"
-                >
-                  {label}
-                </a>
-              ))}
-              <a
-                href="https://portal.delucco.cl"
-                target="_blank"
-                rel="noreferrer"
-                className="mt-5 w-fit rounded-full bg-[#193245] px-5 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-white"
-              >
-                Acceso clientes
-              </a>
-            </div>
-          </nav>
-        )}
+        {menuOpen && <nav className="border-t border-[#d9d2c8] bg-[#f5f2ec] px-5 pb-6 pt-2 lg:hidden" aria-label="Menú móvil"><div className="flex flex-col">{[["Servicios", "#servicios"], ["Nosotros", "#nosotros"], ["Números", "#numeros"]].map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)} className="border-b border-[#d9d2c8] py-4 text-sm font-bold text-[#202c3b]">{label}</a>)}<a href="https://portal.delucco.cl" target="_blank" rel="noreferrer" className="mt-5 w-fit bg-[#202c3b] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-white">Acceso clientes</a></div></nav>}
       </header>
 
       <main>
-        <section id="inicio" className="relative isolate overflow-hidden bg-[#183247] pb-16 pt-32 text-white sm:pb-24 sm:pt-40">
-          <div className="hero-grid absolute inset-0 opacity-50" />
-          <div className="absolute -right-32 top-10 h-[500px] w-[500px] rounded-full bg-[#62d7b5]/15 blur-3xl" />
-          <div className="absolute bottom-0 left-[9%] h-[260px] w-[260px] rounded-full bg-[#7cc9f0]/10 blur-3xl" />
-
-          <div className="relative mx-auto grid max-w-[1280px] gap-14 px-5 lg:grid-cols-[1.12fr_0.88fr] lg:items-end lg:px-10">
-            <div className="max-w-3xl">
-              <p className="mb-7 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.21em] text-[#81e2c5]">
-                <span className="h-px w-8 bg-[#81e2c5]" />
-                Consultoría · Auditoría · Finanzas
-              </p>
-              <h1 className="max-w-3xl font-display text-[clamp(3.15rem,6.7vw,6.7rem)] font-medium leading-[0.92] tracking-[-0.055em]">
-                Orden financiero para decisiones que hacen crecer tu negocio.
-              </h1>
-              <p className="mt-7 max-w-xl text-base leading-7 text-white/70 sm:text-lg">
-                Contabilidad, asesoría tributaria y soluciones financieras en un solo equipo. Claridad para gestionar hoy y proyectar el siguiente paso.
-              </p>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <a
-                  href={whatsapp}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group inline-flex items-center gap-3 rounded-full bg-[#7be0c1] px-6 py-3.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#123045] transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
-                >
-                  Agenda una consulta
-                  <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-                <a
-                  href="#servicios"
-                  className="inline-flex items-center gap-3 rounded-full border border-white/30 px-6 py-3.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:border-white hover:bg-white/10"
-                >
-                  Ver servicios
-                  <ArrowDownRight size={15} />
-                </a>
-              </div>
+        <section id="inicio" className="relative isolate overflow-hidden bg-[#202c3b] pb-16 pt-32 text-white sm:pb-24 sm:pt-44">
+          <div className="hero-grid absolute inset-0 opacity-60" />
+          <div className="absolute -right-40 top-20 h-[520px] w-[520px] rounded-full bg-[#ef6b4a]/20 blur-3xl" />
+          <div className="relative mx-auto grid max-w-[1320px] gap-14 px-5 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:px-10">
+            <div className="max-w-4xl">
+              <p className="mb-7 flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[0.21em] text-[#ff9277]"><span className="h-px w-10 bg-[#ff9277]" /> Consultoría · Auditoría · Finanzas</p>
+              <h1 className="max-w-4xl font-display text-[clamp(3.6rem,7.5vw,8.5rem)] font-bold leading-[0.84] tracking-[-0.065em]">Las cuentas claras abren nuevas posibilidades.</h1>
+              <p className="mt-8 max-w-xl text-base leading-7 text-white/70 sm:text-lg">Un partner para ordenar tu operación, anticipar escenarios y transformar buenas ideas en negocios que avanzan.</p>
+              <div className="mt-10 flex flex-wrap gap-3"><a href={whatsapp} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-3 bg-[#ef6b4a] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[0.13em] text-white transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.97]">Agenda una consulta <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a><a href="#servicios" className="inline-flex items-center gap-3 border border-white/30 px-6 py-4 text-[10px] font-extrabold uppercase tracking-[0.13em] text-white hover:border-white">Explorar servicios <ChevronRight size={15} /></a></div>
             </div>
-
-            <div className="relative mx-auto w-full max-w-[450px] lg:mx-0 lg:ml-auto">
-              <div className="absolute -left-4 top-14 h-28 w-28 rounded-full border border-[#7be0c1]/40" />
-              <div className="relative overflow-hidden rounded-[1.7rem] border border-white/15 bg-white/[0.09] p-5 shadow-2xl backdrop-blur-sm sm:p-7">
-                <div className="mb-12 flex items-center justify-between">
-                  <span className="rounded-full bg-[#7be0c1]/15 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#9ce9d1]">Visión integral</span>
-                  <BarChart3 className="text-[#7be0c1]" size={20} />
-                </div>
-                <p className="font-display text-3xl leading-[1.05] tracking-[-0.04em] sm:text-4xl">Tu operación, en orden.</p>
-                <div className="mt-7 grid grid-cols-3 gap-2 border-t border-white/15 pt-5">
-                  {["Contabilidad", "Tributaria", "Finanzas"].map((item, index) => (
-                    <div key={item} className="min-w-0">
-                      <span className="text-[10px] font-bold text-[#7be0c1]">0{index + 1}</span>
-                      <p className="mt-1 text-[10px] leading-4 text-white/65">{item}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <div className="relative mx-auto w-full max-w-[430px] lg:mx-0 lg:ml-auto"><div className="absolute -left-8 -top-8 h-28 w-28 border border-[#ef6b4a]/60" /><div className="relative border border-white/20 bg-white/[0.08] p-6 backdrop-blur-sm sm:p-8"><div className="flex items-start justify-between"><span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#ff9277]">Delucco / 2026</span><BarChart3 className="text-[#ff9277]" size={21} /></div><div className="mt-20"><p className="font-display text-4xl font-bold leading-[0.95] tracking-[-0.05em]">De la operación a la visión.</p><div className="mt-8 grid grid-cols-3 gap-3 border-t border-white/15 pt-5">{[["01", "Orden"], ["02", "Análisis"], ["03", "Proyección"]].map(([num, label]) => <div key={num}><span className="text-[10px] font-extrabold text-[#ff9277]">{num}</span><p className="mt-1 text-[10px] text-white/60">{label}</p></div>)}</div></div></div></div>
           </div>
         </section>
 
-        <section id="servicios" className="scroll-mt-20 bg-[#f6f7f5] py-20 sm:py-28">
-          <div className="mx-auto max-w-[1280px] px-5 lg:px-10">
-            <div className="grid gap-8 border-b border-[#ced9d5] pb-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-end">
-              <p className="section-label">01 / Servicios</p>
-              <div className="lg:max-w-2xl">
-                <h2 className="font-display text-4xl leading-[0.96] tracking-[-0.045em] text-[#173246] sm:text-5xl">Soluciones para cada etapa de tu empresa.</h2>
-                <p className="mt-5 max-w-xl leading-7 text-[#5a6d75]">Elegimos lo esencial: especialistas y herramientas para responder a lo que tu negocio necesita hoy.</p>
-              </div>
-            </div>
+        <section id="servicios" className="scroll-mt-20 bg-[#f5f2ec] py-20 sm:py-28"><div className="mx-auto max-w-[1320px] px-5 lg:px-10"><div className="grid gap-8 border-b border-[#d5cec3] pb-10 lg:grid-cols-[0.62fr_1.38fr] lg:items-end"><p className="section-label">01 / Lo que hacemos</p><div className="max-w-3xl"><h2 className="font-display text-4xl font-bold leading-[0.9] tracking-[-0.05em] text-[#202c3b] sm:text-6xl">Un equipo para el presente. Herramientas para lo que viene.</h2><p className="mt-6 max-w-xl text-base leading-7 text-[#65717b]">Una oferta más simple y más amplia: desde tu contabilidad diaria hasta la tecnología que puede transformar tu forma de trabajar.</p></div></div><div className="mt-10 grid border-l border-[#d5cec3] sm:grid-cols-2 lg:grid-cols-3">{services.map((service) => { const Icon = service.icon; return <a key={service.title} href={whatsapp} target="_blank" rel="noreferrer" className="service-card group border-b border-r border-[#d5cec3] p-6 sm:p-7 lg:min-h-[315px] lg:p-8"><div className="flex items-start justify-between"><span className="text-[11px] font-extrabold tracking-[0.12em] text-[#9a9187]">{service.number}</span><Icon size={23} strokeWidth={1.5} className="text-[#ef6b4a] transition-transform duration-300 group-hover:-translate-y-1" /></div><div className="mt-12"><p className="text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#ef6b4a]">{service.tag}</p><h3 className="mt-3 max-w-[280px] font-display text-2xl font-bold leading-[0.98] tracking-[-0.035em] text-[#202c3b]">{service.title}</h3><p className="mt-4 max-w-xs text-sm leading-6 text-[#69747b]">{service.description}</p></div><span className="mt-6 inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#202c3b] opacity-0 transition-opacity group-hover:opacity-100">Conversemos <ChevronRight size={14} /></span></a> })}</div></div></section>
 
-            <div className="grid border-l border-[#ced9d5] sm:grid-cols-2 lg:grid-cols-3">
-              {services.map((service) => {
-                const Icon = service.icon;
-                return (
-                  <a
-                    key={service.title}
-                    href={whatsapp}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="service-card group border-b border-r border-[#ced9d5] p-6 sm:p-7 lg:min-h-[300px] lg:p-8"
-                  >
-                    <div className="flex items-start justify-between gap-4">
-                      <span className="text-[10px] font-bold tracking-[0.15em] text-[#668078]">{service.number}</span>
-                      <Icon size={22} strokeWidth={1.45} className="text-[#2aa880] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
-                    </div>
-                    <div className="mt-12">
-                      <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#4d9d85]">{service.type}</p>
-                      <h3 className="mt-3 font-display text-2xl leading-[1.02] tracking-[-0.03em] text-[#173246]">{service.title}</h3>
-                      <p className="mt-3 max-w-xs text-sm leading-6 text-[#62737a]">{service.description}</p>
-                    </div>
-                    <span className="mt-6 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#173246] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                      Conversemos <ChevronRight size={14} />
-                    </span>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+        <section id="nosotros" className="scroll-mt-20 bg-[#e7ded3] py-20 sm:py-28"><div className="mx-auto grid max-w-[1320px] gap-14 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-24 lg:px-10"><div className="relative"><div className="absolute -bottom-4 -right-4 h-full w-full border border-[#ef6b4a]" /><img src="/manus-storage/delucco-equipo_606247f5.png" alt="Equipo de profesionales de Delucco" className="relative aspect-[1.1/1] w-full object-cover grayscale-[15%]" /><div className="absolute bottom-5 left-5 max-w-[210px] bg-[#202c3b] p-5 text-white shadow-xl"><BadgeCheck size={20} className="mb-3 text-[#ff9277]" /><p className="text-sm leading-5 text-white/85">Contadores, auditores y abogados senior.</p></div></div><div><p className="section-label text-[#b3513b]">02 / Quiénes somos</p><h2 className="mt-7 max-w-2xl font-display text-4xl font-bold leading-[0.9] tracking-[-0.05em] text-[#202c3b] sm:text-6xl">No solo llevamos tus números. Entendemos tu negocio.</h2><p className="mt-7 max-w-xl text-base leading-7 text-[#596973]">Nuestro equipo lidera, administra, planifica y supervisa de manera eficiente los procesos contables y financieros de nuestros clientes. La diferencia está en conectar cada dato con una decisión.</p><div className="mt-10 border-t border-[#cdbdaf]">{principles.map(([num, title, text]) => <div key={num} className="grid grid-cols-[40px_110px_1fr] gap-3 border-b border-[#cdbdaf] py-5"><span className="font-display text-xl font-bold text-[#ef6b4a]">{num}</span><p className="text-sm font-extrabold text-[#202c3b]">{title}</p><p className="text-sm leading-5 text-[#69747b]">{text}</p></div>)}</div></div></div></section>
 
-        <section id="nosotros" className="scroll-mt-20 bg-[#dfe9e3] py-20 sm:py-28">
-          <div className="mx-auto grid max-w-[1280px] gap-12 px-5 lg:grid-cols-2 lg:items-center lg:gap-20 lg:px-10">
-            <div className="relative order-2 lg:order-1">
-              <div className="absolute -left-3 -top-3 h-full w-full rounded-[1.8rem] border border-[#2aa880]/55" />
-              <img
-                src="/manus-storage/delucco-equipo_606247f5.png"
-                alt="Equipo de profesionales de Delucco"
-                className="relative aspect-[1.14/1] w-full rounded-[1.8rem] object-cover object-center grayscale-[15%]"
-              />
-              <div className="absolute bottom-5 right-5 max-w-[184px] rounded-2xl bg-[#173246] p-4 text-white shadow-xl sm:bottom-7 sm:right-7 sm:p-5">
-                <BadgeCheck size={20} className="mb-3 text-[#7be0c1]" />
-                <p className="text-sm leading-5 text-white/85">Expertos disponibles para tus requerimientos.</p>
-              </div>
-            </div>
-            <div className="order-1 lg:order-2">
-              <p className="section-label text-[#3f7668]">02 / Quiénes somos</p>
-              <h2 className="mt-7 max-w-xl font-display text-4xl leading-[0.96] tracking-[-0.045em] text-[#173246] sm:text-5xl">No solo contabilidad: acompañamiento real.</h2>
-              <p className="mt-6 max-w-xl text-base leading-7 text-[#46616a]">Somos un equipo de contadores, auditores y abogados senior. Lideramos, administramos y supervisamos los procesos que sostienen la gestión de nuestros clientes.</p>
-              <div className="mt-9 border-t border-[#adc7bd]">
-                {values.map((value, index) => (
-                  <div key={value} className="flex items-center gap-4 border-b border-[#adc7bd] py-4">
-                    <span className="font-display text-xl text-[#2aa880]">0{index + 1}</span>
-                    <p className="text-sm font-medium text-[#29434c]">{value}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        <section id="numeros" className="scroll-mt-20 bg-[#f5f2ec] py-20 sm:py-28"><div className="mx-auto max-w-[1320px] px-5 lg:px-10"><div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end"><div><p className="section-label">03 / Números</p><h2 className="mt-7 max-w-2xl font-display text-4xl font-bold leading-[0.9] tracking-[-0.05em] text-[#202c3b] sm:text-6xl">Claridad que se puede medir.</h2></div><p className="max-w-sm text-sm leading-6 text-[#69747b]">La información es más valiosa cuando permite anticipar el siguiente movimiento.</p></div><div className="mt-12 grid gap-px bg-[#d5cec3] sm:grid-cols-3"><div className="bg-[#ef6b4a] p-8 text-white sm:p-10"><p className="font-display text-6xl font-bold tracking-[-0.07em]">07</p><p className="mt-12 text-[10px] font-extrabold uppercase tracking-[0.15em] text-white/80">Servicios integrados</p><p className="mt-3 text-sm leading-6 text-white/75">Una oferta compacta para resolver desde la operación hasta la innovación.</p></div><div className="bg-[#202c3b] p-8 text-white sm:p-10"><p className="font-display text-6xl font-bold tracking-[-0.07em] text-[#ff9277]">30–60<span className="text-3xl">+</span></p><p className="mt-12 text-[10px] font-extrabold uppercase tracking-[0.15em] text-white/70">Días para anticipar facturas</p><p className="mt-3 text-sm leading-6 text-white/60">Alternativas de liquidez para cuidar el flujo de caja.</p></div><div className="bg-[#d9e9df] p-8 sm:p-10"><p className="font-display text-6xl font-bold tracking-[-0.07em] text-[#202c3b]">01</p><p className="mt-12 text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#3e6e5b]">Partner integral</p><p className="mt-3 text-sm leading-6 text-[#596973]">Un mismo equipo para ordenar, analizar y proyectar.</p></div></div></div></section>
 
-        <section id="numeros" className="scroll-mt-20 bg-[#f6f7f5] py-20 sm:py-28">
-          <div className="mx-auto max-w-[1280px] px-5 lg:px-10">
-            <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-              <div>
-                <p className="section-label">03 / Números</p>
-                <h2 className="mt-7 max-w-2xl font-display text-4xl leading-[0.96] tracking-[-0.045em] text-[#173246] sm:text-5xl">Una propuesta clara, de punta a punta.</h2>
-              </div>
-              <p className="max-w-sm text-sm leading-6 text-[#62737a]">Los números no son solo resultados: son información para decidir con seguridad.</p>
-            </div>
-            <div className="mt-12 grid gap-px overflow-hidden rounded-[1.6rem] bg-[#cad7d1] sm:grid-cols-3">
-              <div className="bg-[#183247] p-8 text-white sm:p-10">
-                <p className="font-display text-5xl tracking-[-0.06em] text-[#7be0c1] sm:text-6xl">30, 60<span className="text-3xl">+</span></p>
-                <p className="mt-10 text-[10px] font-bold uppercase tracking-[0.15em] text-[#8fddd0]">Días para anticipar facturas</p>
-                <p className="mt-3 text-sm leading-6 text-white/65">Alternativas de liquidez para que el flujo de caja no frene tu operación.</p>
-              </div>
-              <div className="bg-[#edf1ee] p-8 sm:p-10">
-                <p className="font-display text-5xl tracking-[-0.06em] text-[#173246] sm:text-6xl">09</p>
-                <p className="mt-10 text-[10px] font-bold uppercase tracking-[0.15em] text-[#377b69]">Soluciones especializadas</p>
-                <p className="mt-3 text-sm leading-6 text-[#62737a]">Desde crear tu empresa hasta proyectar su siguiente decisión financiera.</p>
-              </div>
-              <div className="bg-[#7be0c1] p-8 sm:p-10">
-                <p className="font-display text-5xl tracking-[-0.06em] text-[#173246] sm:text-6xl">01</p>
-                <p className="mt-10 text-[10px] font-bold uppercase tracking-[0.15em] text-[#275849]">Partner integral</p>
-                <p className="mt-3 text-sm leading-6 text-[#315b54]">Contabilidad, auditoría y finanzas coordinadas por un mismo equipo.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-[#173246] py-20 text-white sm:py-28">
-          <div className="mx-auto flex max-w-[1280px] flex-col justify-between gap-10 px-5 lg:flex-row lg:items-end lg:px-10">
-            <div className="max-w-2xl">
-              <p className="section-label text-[#7be0c1]">Hablemos</p>
-              <h2 className="mt-7 font-display text-4xl leading-[0.98] tracking-[-0.045em] sm:text-5xl">Dale a tu negocio la claridad que necesita.</h2>
-            </div>
-            <a
-              href={whatsapp}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex w-fit items-center gap-3 rounded-full bg-white px-6 py-4 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#173246] transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
-            >
-              Hablar por WhatsApp <ArrowUpRight size={15} />
-            </a>
-          </div>
-        </section>
+        <section className="bg-[#202c3b] py-20 text-white sm:py-28"><div className="mx-auto flex max-w-[1320px] flex-col justify-between gap-10 px-5 lg:flex-row lg:items-end lg:px-10"><div className="max-w-2xl"><p className="section-label text-[#ff9277]">Hablemos</p><h2 className="mt-7 font-display text-4xl font-bold leading-[0.9] tracking-[-0.05em] sm:text-6xl">Tu próximo avance empieza con una conversación.</h2></div><a href={whatsapp} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-3 bg-[#ef6b4a] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[0.13em] text-white hover:-translate-y-0.5">Hablar por WhatsApp <ArrowUpRight size={15} /></a></div></section>
       </main>
-
-      <footer className="bg-[#102534] py-9 text-white/60">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-7 px-5 sm:flex-row sm:items-end sm:justify-between lg:px-10">
-          <div>
-            <p className="font-display text-xl tracking-[-0.03em] text-white">DELUCCO</p>
-            <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">Consultoría · Auditoría · Finanzas</p>
-          </div>
-          <div className="flex flex-col gap-2 text-sm sm:items-end">
-            <a href="mailto:contacto@delucco.cl" className="transition-colors hover:text-[#7be0c1]">contacto@delucco.cl</a>
-            <a href="tel:+56949610802" className="transition-colors hover:text-[#7be0c1]">+56 9 4961 0802</a>
-          </div>
-        </div>
-      </footer>
+      <footer className="bg-[#17212d] py-9 text-white/60"><div className="mx-auto flex max-w-[1320px] flex-col gap-7 px-5 sm:flex-row sm:items-end sm:justify-between lg:px-10"><div><p className="font-display text-xl font-bold text-white">DELUCCO</p><p className="mt-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-white/40">Consultoría · Auditoría · Finanzas</p></div><div className="flex flex-col gap-2 text-sm sm:items-end"><a href="mailto:contacto@delucco.cl" className="hover:text-[#ff9277]">contacto@delucco.cl</a><a href="tel:+56949610802" className="hover:text-[#ff9277]">+56 9 4961 0802</a></div></div></footer>
     </div>
   );
 }
