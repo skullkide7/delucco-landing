@@ -117,7 +117,7 @@ function NumberCard({ target, prefix = "", label, description, className, number
 
 function VideoShortCard({ number }: { number: string }) {
   const [preview, setPreview] = useState<string | null>(null);
-  return <label className="short-card group"><input type="file" accept="image/png" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) setPreview(URL.createObjectURL(file)); }} />{preview ? <img src={preview} alt={`Short ${number}`} className="h-full w-full object-cover" /> : <><span className="short-number">{number}</span><Upload size={22} className="text-[#3C3D9F] transition-transform group-hover:-translate-y-1" /><span className="mt-3 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#3C3D9F]">Cargar PNG</span><span className="mt-1 text-center text-xs text-[#6670a4]">Short de video</span></>}</label>;
+  return <label className="short-card group"><input type="file" accept=".mov,video/quicktime,video/mp4,video/webm" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) setPreview(URL.createObjectURL(file)); }} />{preview ? <video src={preview} aria-label={`Short ${number}`} className="h-full w-full object-cover" controls muted loop playsInline autoPlay /> : <><span className="short-number">{number}</span><Upload size={22} className="text-[#3C3D9F] transition-transform group-hover:-translate-y-1" /><span className="mt-3 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#3C3D9F]">Cargar video</span><span className="mt-1 text-center text-xs text-[#6670a4]">MOV · MP4 · WebM</span></>}</label>;
 }
 
 function FictionalChart() {
