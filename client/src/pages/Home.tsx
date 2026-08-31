@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   BadgeCheck,
@@ -115,9 +115,60 @@ function NumberCard({ target, prefix = "", label, description, className, number
   return <div className={`${className} p-7 sm:p-9`}><p className={`font-display text-6xl font-bold tracking-[-0.07em] sm:text-7xl ${numberClass}`}>{prefix}{String(count).padStart(2, "0")}</p><p className="mt-10 text-[10px] font-extrabold uppercase tracking-[0.15em] opacity-90">{label}</p><p className="mt-3 max-w-xs text-sm leading-6 opacity-75">{description}</p></div>;
 }
 
+const VIDEO_DB = "delucco-short-videos";
+
+function openVideoDb() {
+  return new Promise<IDBDatabase>((resolve, reject) => {
+    const request = indexedDB.open(VIDEO_DB, 1);
+    request.onupgradeneeded = () => request.result.createObjectStore("videos");
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function saveVideo(key: string, file: File) {
+  const db = await openVideoDb();
+  await new Promise<void>((resolve, reject) => { const request = db.transaction("videos", "readwrite").objectStore("videos").put({ blob: file, name: file.name }, key); request.onsuccess = () => resolve(); request.onerror = () => reject(request.error); });
+  db.close();
+}
+
+async function getVideo(key: string): Promise<{ blob: Blob; name: string } | null> {
+  const db = await openVideoDb();
+  const result = await new Promise<{ blob: Blob; name: string } | undefined>((resolve, reject) => { const request = db.transaction("videos", "readonly").objectStore("videos").get(key); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
+  db.close();
+  return result ?? null;
+}
+
+async function removeVideo(key: string) {
+  const db = await openVideoDb();
+  await new Promise<void>((resolve, reject) => { const request = db.transaction("videos", "readwrite").objectStore("videos").delete(key); request.onsuccess = () => resolve(); request.onerror = () => reject(request.error); });
+  db.close();
+}
+
 function VideoShortCard({ number }: { number: string }) {
+  const key = `short-${number}`;
+  const inputRef = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState<string | null>(null);
-  return <label className="short-card group"><input type="file" accept=".mov,video/quicktime,video/mp4,video/webm" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) setPreview(URL.createObjectURL(file)); }} />{preview ? <video src={preview} aria-label={`Short ${number}`} className="h-full w-full object-cover" controls muted loop playsInline autoPlay /> : <><span className="short-number">{number}</span><Upload size={22} className="text-[#3C3D9F] transition-transform group-hover:-translate-y-1" /><span className="mt-3 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#3C3D9F]">Cargar video</span><span className="mt-1 text-center text-xs text-[#6670a4]">MOV · MP4 · WebM</span></>}</label>;
+  const [fileName, setFileName] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    getVideo(key).then((saved) => { if (active && saved) { setPreview(URL.createObjectURL(saved.blob)); setFileName(saved.name); } }).catch(() => undefined);
+    return () => { active = false; };
+  }, [key]);
+
+  const handleFile = async (file?: File) => {
+    if (!file) return;
+    setSaving(true);
+    try { await saveVideo(key, file); setPreview((previous) => { if (previous) URL.revokeObjectURL(previous); return URL.createObjectURL(file); }); setFileName(file.name); } finally { setSaving(false); }
+  };
+
+  const clearVideo = async () => { await removeVideo(key); setPreview((previous) => { if (previous) URL.revokeObjectURL(previous); return null; }); setFileName(null); if (inputRef.current) inputRef.current.value = ""; };
+
+  if (preview) return <div className="short-card short-card-filled group"><video src={preview} aria-label={`Short ${number}`} className="h-full w-full object-cover" controls muted loop playsInline autoPlay /><div className="short-card-actions"><span title={fileName ?? "Video cargado"}>{saving ? "Guardando…" : fileName}</span><div><label className="short-action">Reemplazar<input ref={inputRef} type="file" accept=".mov,video/quicktime,video/mp4,video/webm" className="sr-only" onChange={(event) => handleFile(event.target.files?.[0])} /></label><button type="button" className="short-action" onClick={clearVideo}>Eliminar</button></div></div></div>;
+
+  return <label className="short-card group"><input ref={inputRef} type="file" accept=".mov,video/quicktime,video/mp4,video/webm" className="sr-only" onChange={(event) => handleFile(event.target.files?.[0])} /><span className="short-number">{number}</span><Upload size={22} className="text-[#3C3D9F] transition-transform group-hover:-translate-y-1" /><span className="mt-3 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#3C3D9F]">Cargar video</span><span className="mt-1 text-center text-xs text-[#6670a4]">MOV recomendado · MP4 · WebM</span></label>;
 }
 
 function FictionalChart() {

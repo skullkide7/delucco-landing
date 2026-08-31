@@ -359,6 +359,58 @@ body {
   transform: translateY(-3px);
 }
 
+.short-card-filled {
+  overflow: hidden;
+  padding: 0;
+  border-style: solid;
+  background: #30318b;
+}
+
+.short-card-filled:hover {
+  background: #30318b;
+}
+
+.short-card-filled video {
+  min-height: 100%;
+}
+
+.short-card-actions {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  gap: 0.5rem;
+  background: rgb(48 49 139 / 88%);
+  padding: 0.65rem;
+  color: white;
+  font-size: 0.6rem;
+}
+
+.short-card-actions > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.short-card-actions > div {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.short-action {
+  cursor: pointer;
+  color: #cbd0ff;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.short-action:hover {
+  color: white;
+}
+
 .short-number {
   position: absolute;
   align-self: flex-start;
