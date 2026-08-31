@@ -297,6 +297,79 @@ body {
   max-width: 31rem;
 }
 
+.contact-form label {
+  display: grid;
+  gap: 0.45rem;
+  color: #3C3D9F;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid #c7ccef;
+  border-radius: 0.1rem;
+  background: white;
+  padding: 0.8rem 0.85rem;
+  color: #3C3D9F;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #9ba3c8;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: #3C3D9F;
+  box-shadow: 0 0 0 3px rgb(127 139 203 / 22%);
+}
+
+.short-card {
+  display: flex;
+  position: relative;
+  min-height: 13rem;
+  aspect-ratio: 9 / 13;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #7F8BCB;
+  background: rgb(255 255 255 / 72%);
+  padding: 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.short-card:hover {
+  border-color: #3C3D9F;
+  background: white;
+  transform: translateY(-3px);
+}
+
+.short-number {
+  position: absolute;
+  align-self: flex-start;
+  top: 1rem;
+  left: 1rem;
+  color: #7F8BCB;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

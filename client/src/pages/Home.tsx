@@ -16,6 +16,7 @@ import {
   Palette,
   Scale,
   X,
+  Upload,
   Youtube,
 } from "lucide-react";
 
@@ -114,6 +115,11 @@ function NumberCard({ target, prefix = "", label, description, className, number
   return <div className={`${className} p-7 sm:p-9`}><p className={`font-display text-6xl font-bold tracking-[-0.07em] sm:text-7xl ${numberClass}`}>{prefix}{String(count).padStart(2, "0")}</p><p className="mt-10 text-[10px] font-extrabold uppercase tracking-[0.15em] opacity-90">{label}</p><p className="mt-3 max-w-xs text-sm leading-6 opacity-75">{description}</p></div>;
 }
 
+function VideoShortCard({ number }: { number: string }) {
+  const [preview, setPreview] = useState<string | null>(null);
+  return <label className="short-card group"><input type="file" accept="image/png" className="sr-only" onChange={(event) => { const file = event.target.files?.[0]; if (file) setPreview(URL.createObjectURL(file)); }} />{preview ? <img src={preview} alt={`Short ${number}`} className="h-full w-full object-cover" /> : <><span className="short-number">{number}</span><Upload size={22} className="text-[#3C3D9F] transition-transform group-hover:-translate-y-1" /><span className="mt-3 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#3C3D9F]">Cargar PNG</span><span className="mt-1 text-center text-xs text-[#6670a4]">Short de video</span></>}</label>;
+}
+
 function FictionalChart() {
   return <div className="fictional-chart mt-5 border border-white/15 bg-[#30318b]/75 p-4 backdrop-blur-sm sm:p-5" aria-label="Gráfico ficticio de evolución mensual de rentabilidad y ventas"><div className="flex items-start justify-between gap-4"><div><p className="mt-1 text-sm font-bold text-white">Evolución de rentabilidad / ventas</p></div><span className="text-[9px] font-bold text-white/50">2026</span></div><div className="relative mt-4 h-[104px]"><div className="absolute left-0 top-0 flex h-full flex-col justify-between text-[8px] text-white/45"><span>30%</span><span>20%</span><span>10%</span><span>0%</span></div><svg viewBox="0 0 520 105" preserveAspectRatio="none" className="ml-8 h-full w-[calc(100%-32px)] overflow-visible"><path d="M0 86 L65 78 L130 81 L195 62 L260 67 L325 48 L390 54 L455 30 L520 20" fill="none" stroke="#7F8BCB" strokeWidth="3" strokeLinecap="round" className="chart-line" /><path d="M0 86 L65 78 L130 81 L195 62 L260 67 L325 48 L390 54 L455 30 L520 20 L520 105 L0 105 Z" fill="url(#chartFill)" opacity=".18" /><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#7F8BCB" /><stop offset="100%" stopColor="#7F8BCB" stopOpacity="0" /></linearGradient></defs>{[[0,86],[65,78],[130,81],[195,62],[260,67],[325,48],[390,54],[455,30],[520,20]].map(([cx, cy]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="3.5" fill="#ffffff" className="chart-dot" />)}</svg></div><div className="ml-8 mt-1 flex justify-between text-[8px] text-white/45"><span>Ene</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div></div>;
 }
@@ -137,14 +143,14 @@ export default function Home() {
             <img src="/manus-storage/delucco-logo_f518a5bd.png" alt="Delucco" className={`h-9 w-auto object-contain ${scrolled || menuOpen ? "brightness-0" : ""}`} />
           </a>
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Navegación principal">
-            {[["Servicios", "#servicios"], ["Nosotros", "#nosotros"], ["Números", "#numeros"]].map(([label, href]) => (
+            {[["Servicios", "#servicios"], ["Nosotros", "#nosotros"], ["Números", "#numeros"], ["Contacto", "#contacto"]].map(([label, href]) => (
               <a key={href} href={href} className={`text-[10px] font-extrabold uppercase tracking-[0.19em] transition-colors hover:text-[#3C3D9F] ${scrolled ? "text-[#3C3D9F]" : "text-white/85"}`}>{label}</a>
             ))}
             <a href="https://portal.delucco.cl" target="_blank" rel="noreferrer" className={`rounded-sm border px-4 py-2.5 text-[10px] font-extrabold uppercase tracking-[0.14em] transition-all hover:-translate-y-0.5 ${scrolled ? "border-[#3C3D9F] text-[#3C3D9F] hover:bg-[#3C3D9F] hover:text-white" : "border-white/50 text-white hover:bg-white hover:text-[#3C3D9F]"}`}>Acceso clientes</a>
           </nav>
           <button type="button" aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)} className={`grid h-10 w-10 place-items-center lg:hidden ${scrolled || menuOpen ? "text-[#3C3D9F]" : "text-white"}`}>{menuOpen ? <X size={22} /> : <Menu size={23} />}</button>
         </div>
-        {menuOpen && <nav className="border-t border-[#d9d2c8] bg-[#ffffff] px-5 pb-6 pt-2 lg:hidden" aria-label="Menú móvil"><div className="flex flex-col">{[["Servicios", "#servicios"], ["Nosotros", "#nosotros"], ["Números", "#numeros"]].map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)} className="border-b border-[#d9d2c8] py-4 text-sm font-bold text-[#3C3D9F]">{label}</a>)}<a href="https://portal.delucco.cl" target="_blank" rel="noreferrer" className="mt-5 w-fit bg-[#3C3D9F] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-white">Acceso clientes</a></div></nav>}
+        {menuOpen && <nav className="border-t border-[#d9d2c8] bg-[#ffffff] px-5 pb-6 pt-2 lg:hidden" aria-label="Menú móvil"><div className="flex flex-col">{[["Servicios", "#servicios"], ["Nosotros", "#nosotros"], ["Números", "#numeros"], ["Contacto", "#contacto"]].map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)} className="border-b border-[#d9d2c8] py-4 text-sm font-bold text-[#3C3D9F]">{label}</a>)}<a href="https://portal.delucco.cl" target="_blank" rel="noreferrer" className="mt-5 w-fit bg-[#3C3D9F] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-white">Acceso clientes</a></div></nav>}
       </header>
 
       <a href={whatsapp} target="_blank" rel="noreferrer" aria-label="Contactar por WhatsApp" className="whatsapp-float"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3.5a12.5 12.5 0 0 0-10.8 18.8L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5Zm0 22.7c-2 0-3.9-.6-5.5-1.7l-.4-.3-3.8 1 1-3.7-.3-.4A10.3 10.3 0 1 1 16 26.2Zm5.7-7.7c-.3-.2-1.7-.9-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.8-3.2-.3-.5.3-.5.8-1.6.1-.2.1-.4 0-.6-.1-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7 2 .8 2.7.9 3.7.8.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.2-.1-.4-.2-.9-.4Z" /></svg><span className="sr-only">WhatsApp</span></a>
@@ -215,6 +221,29 @@ export default function Home() {
               <NumberCard target={1} label="Partner integral" description="Un mismo equipo para ordenar, analizar y proyectar." className="bg-[#3C3D9F] text-white" numberClass="text-white" />
               <NumberCard target={7} label="Servicios integrados" description="Una oferta compacta para resolver desde la operación hasta la innovación." className="bg-[#7F8BCB] text-white" numberClass="text-white" />
               <NumberCard target={20} prefix="+" label="Empresas confían en nosotros" description="Acompañamos a empresas y pymes con soluciones claras y cercanas." className="bg-[#3C3D9F] text-white" numberClass="text-white" />
+            </div>
+          </div>
+        </section>
+
+        <section id="contacto" className="scroll-mt-20 bg-[#eef0ff] py-14 sm:py-20">
+          <div className="mx-auto max-w-[1320px] px-5 lg:px-10">
+            <div className="mb-8 flex flex-col gap-3 border-b border-[#c7ccef] pb-6 sm:flex-row sm:items-end sm:justify-between">
+              <div><p className="section-label text-[#3C3D9F]">04 / Formulario de contacto</p><h2 className="mt-5 max-w-2xl font-display text-4xl font-bold leading-[0.9] tracking-[-0.05em] text-[#3C3D9F] sm:text-6xl">Conversemos sobre lo que tu empresa necesita.</h2></div>
+              <p className="max-w-xs text-sm leading-6 text-[#6670a4] sm:text-right">Cuéntanos brevemente tu desafío y te contactaremos para orientarte.</p>
+            </div>
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
+              <form className="contact-form grid gap-4" onSubmit={(event) => event.preventDefault()}>
+                <div className="grid gap-4 sm:grid-cols-2"><label>Nombre y apellido<input required type="text" placeholder="Tu nombre" /></label><label>Empresa<input required type="text" placeholder="Nombre de tu empresa" /></label></div>
+                <div className="grid gap-4 sm:grid-cols-2"><label>Correo electrónico<input required type="email" placeholder="correo@empresa.cl" /></label><label>Teléfono<input type="tel" placeholder="+56 9" /></label></div>
+                <label>Servicio de interés<select defaultValue=""><option value="" disabled>Selecciona una opción</option>{services.map((service) => <option key={service.title}>{service.title}</option>)}</select></label>
+                <label>Mensaje<textarea required rows={4} placeholder="¿En qué podemos ayudarte?" /></label>
+                <button type="submit" className="mt-2 inline-flex w-fit items-center gap-3 bg-[#3C3D9F] px-6 py-3.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-white transition-transform hover:-translate-y-0.5 active:scale-[0.97]">Enviar consulta <ArrowUpRight size={15} /></button>
+              </form>
+              <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-3">
+                <VideoShortCard number="01" />
+                <VideoShortCard number="02" />
+                <VideoShortCard number="03" />
+              </div>
             </div>
           </div>
         </section>
