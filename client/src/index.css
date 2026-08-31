@@ -246,6 +246,11 @@ body {
   transform: translateY(-2px);
 }
 
+.social-custom-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
 .mobile-menu-socials {
   display: flex;
   align-items: center;
