@@ -194,14 +194,14 @@ export default function Home() {
             <img src="/manus-storage/delucco-logo_f518a5bd.png" alt="Delucco" className={`h-9 w-auto object-contain ${scrolled || menuOpen ? "brightness-0" : ""}`} />
           </a>
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Navegación principal">
-            {[["Servicios", "#servicios"], ["Nosotros", "#nosotros"], ["Números", "#numeros"], ["Contacto", "#contacto"]].map(([label, href]) => (
+            {[["Servicios", "#servicios"], ["Nosotros", "#nosotros"], ["Misión / visión", "#mision-vision"], ["Contacto", "#contacto"]].map(([label, href]) => (
               <a key={href} href={href} className={`text-[10px] font-extrabold uppercase tracking-[0.19em] transition-colors hover:text-[#3C3D9F] ${scrolled ? "text-[#3C3D9F]" : "text-white/85"}`}>{label}</a>
             ))}
             <a href="https://portal.delucco.cl" target="_blank" rel="noreferrer" className={`rounded-sm border px-4 py-2.5 text-[10px] font-extrabold uppercase tracking-[0.14em] transition-all hover:-translate-y-0.5 ${scrolled ? "border-[#3C3D9F] text-[#3C3D9F] hover:bg-[#3C3D9F] hover:text-white" : "border-white/50 text-white hover:bg-white hover:text-[#3C3D9F]"}`}>Acceso clientes</a>
           </nav>
           <button type="button" aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)} className={`grid h-10 w-10 place-items-center lg:hidden ${scrolled || menuOpen ? "text-[#3C3D9F]" : "text-white"}`}>{menuOpen ? <X size={22} /> : <Menu size={23} />}</button>
         </div>
-        {menuOpen && <nav className="border-t border-[#d9d2c8] bg-[#ffffff] px-5 pb-6 pt-2 lg:hidden" aria-label="Menú móvil"><div className="flex flex-col">{[["Servicios", "#servicios"], ["Nosotros", "#nosotros"], ["Números", "#numeros"], ["Contacto", "#contacto"]].map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)} className="border-b border-[#d9d2c8] py-4 text-sm font-bold text-[#3C3D9F]">{label}</a>)}<a href="https://portal.delucco.cl" target="_blank" rel="noreferrer" className="mt-5 w-fit bg-[#3C3D9F] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-white">Acceso clientes</a></div></nav>}
+        {menuOpen && <nav className="border-t border-[#d9d2c8] bg-[#ffffff] px-5 pb-6 pt-2 lg:hidden" aria-label="Menú móvil"><div className="flex flex-col">{[["Servicios", "#servicios"], ["Nosotros", "#nosotros"], ["Misión / visión", "#mision-vision"], ["Contacto", "#contacto"]].map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)} className="border-b border-[#d9d2c8] py-4 text-sm font-bold text-[#3C3D9F]">{label}</a>)}<a href="https://portal.delucco.cl" target="_blank" rel="noreferrer" className="mt-5 w-fit bg-[#3C3D9F] px-5 py-3 text-[10px] font-bold uppercase tracking-[0.14em] text-white">Acceso clientes</a></div></nav>}
       </header>
 
       <a href={whatsapp} target="_blank" rel="noreferrer" aria-label="Contactar por WhatsApp" className="whatsapp-float"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3.5a12.5 12.5 0 0 0-10.8 18.8L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5Zm0 22.7c-2 0-3.9-.6-5.5-1.7l-.4-.3-3.8 1 1-3.7-.3-.4A10.3 10.3 0 1 1 16 26.2Zm5.7-7.7c-.3-.2-1.7-.9-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.8-3.2-.3-.5.3-.5.8-1.6.1-.2.1-.4 0-.6-.1-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7 2 .8 2.7.9 3.7.8.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.2-.1-.4-.2-.9-.4Z" /></svg><span className="sr-only">WhatsApp</span></a>
@@ -259,19 +259,15 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="numeros" className="scroll-mt-20 bg-[#ffffff] py-14 sm:py-20">
+        <section id="mision-vision" className="scroll-mt-20 bg-[#ffffff] py-14 sm:py-20">
           <div className="mx-auto max-w-[1320px] px-5 lg:px-10">
-            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-              <div>
-                <p className="section-label">03 / Números</p>
-                <h2 className="mt-6 max-w-2xl font-display text-4xl font-bold leading-[0.9] tracking-[-0.05em] text-[#3C3D9F] sm:text-6xl">Claridad que se puede medir.</h2>
-              </div>
-              <p className="max-w-sm text-sm leading-6 text-[#6670a4]">La información es más valiosa cuando permite anticipar el siguiente movimiento.</p>
+            <div className="mb-10 flex flex-col justify-between gap-6 border-b border-[#d9dcf1] pb-8 lg:flex-row lg:items-end">
+              <div><p className="section-label">03 / Misión / visión</p><h2 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-[0.9] tracking-[-0.05em] text-[#3C3D9F] sm:text-6xl">Más tiempo para hacer crecer tu empresa.</h2></div>
+              <p className="max-w-sm text-sm leading-6 text-[#6670a4]">Expertos que ordenan la administración para que puedas concentrarte en el corazón de tu negocio.</p>
             </div>
-            <div className="mt-10 grid gap-px bg-[#d9dcf1] sm:grid-cols-3">
-              <NumberCard target={1} label="Partner integral" description="Un mismo equipo para ordenar, analizar y proyectar." className="bg-[#3C3D9F] text-white" numberClass="text-white" />
-              <NumberCard target={7} label="Servicios integrados" description="Una oferta compacta para resolver desde la operación hasta la innovación." className="bg-[#7F8BCB] text-white" numberClass="text-white" />
-              <NumberCard target={20} prefix="+" label="Empresas confían en nosotros" description="Acompañamos a empresas y pymes con soluciones claras y cercanas." className="bg-[#3C3D9F] text-white" numberClass="text-white" />
+            <div className="grid gap-px bg-[#d9dcf1] lg:grid-cols-2">
+              <article className="bg-[#3C3D9F] p-7 text-white sm:p-10"><p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#7F8BCB]">Misión</p><p className="mt-10 max-w-xl font-display text-2xl font-bold leading-[1.02] tracking-[-0.035em] sm:text-4xl">Liberar a las empresas del gasto de tiempo destinado a mantener funciones administrativas.</p><p className="mt-6 max-w-xl text-sm leading-6 text-white/70">A través de nosotros como tu socio de negocios, queremos que puedas concentrarte solo en el crecimiento de tu empresa.</p><p className="mt-8 border-t border-white/20 pt-5 text-sm leading-6 text-white/80">Nuestros consultores son profesionales senior en cada una de las áreas que lideran.</p></article>
+              <article className="bg-[#7F8BCB] p-7 text-[#3C3D9F] sm:p-10"><p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#eef0ff]">Visión</p><p className="mt-10 max-w-xl font-display text-2xl font-bold leading-[1.02] tracking-[-0.035em] sm:text-4xl">Democratizar el acceso a la información financiera construida por expertos.</p><p className="mt-6 max-w-xl text-sm leading-6 text-[#3C3D9F]/75">Permitir a las empresas del mundo concentrarse en el corazón de su negocio: la operación y la venta de sus productos y servicios, recibiendo un servicio excepcional a manos de expertos en finanzas y administración.</p></article>
             </div>
           </div>
         </section>
