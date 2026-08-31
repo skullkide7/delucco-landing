@@ -246,6 +246,32 @@ body {
   transform: translateY(-2px);
 }
 
+.mobile-menu-socials {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #d9d2c8;
+  color: #6670a4;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.mobile-menu-socials .social-placeholder {
+  color: #3C3D9F;
+  border-color: #c7ccef;
+}
+
+@media (min-width: 1024px) {
+  .mobile-menu-socials {
+    display: none;
+  }
+}
+
 .whatsapp-float {
   position: fixed;
   right: 1.25rem;
