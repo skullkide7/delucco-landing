@@ -82,6 +82,26 @@ const principles = [
   ["03", "Proyección", "Ordenamos el presente para construir lo que sigue."],
 ];
 
+function NumberCard({ target, prefix = "", label, description, className, numberClass }: { target: number; prefix?: string; label: string; description: string; className: string; numberClass: string }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let frame = 0;
+    const duration = 1100;
+    const started = performance.now();
+    const tick = (now: number) => {
+      const progress = Math.min((now - started) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.round(target * eased));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [target]);
+
+  return <div className={`${className} p-7 sm:p-9`}><p className={`font-display text-6xl font-bold tracking-[-0.07em] sm:text-7xl ${numberClass}`}>{prefix}{String(count).padStart(2, "0")}</p><p className="mt-10 text-[10px] font-extrabold uppercase tracking-[0.15em] opacity-90">{label}</p><p className="mt-3 max-w-xs text-sm leading-6 opacity-75">{description}</p></div>;
+}
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -157,7 +177,22 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="numeros" className="scroll-mt-20 bg-[#ffffff] py-14 sm:py-20"><div className="mx-auto max-w-[1320px] px-5 lg:px-10"><div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end"><div><p className="section-label">03 / Números</p><h2 className="mt-7 max-w-2xl font-display text-4xl font-bold leading-[0.9] tracking-[-0.05em] text-[#3C3D9F] sm:text-6xl">Claridad que se puede medir.</h2></div><p className="max-w-sm text-sm leading-6 text-[#6670a4]">La información es más valiosa cuando permite anticipar el siguiente movimiento.</p></div><div className="mt-12 grid gap-px bg-[#d9dcf1] sm:grid-cols-3"><div className="bg-[#3C3D9F] p-8 text-white sm:p-10"><p className="font-display text-6xl font-bold tracking-[-0.07em]">07</p><p className="mt-12 text-[10px] font-extrabold uppercase tracking-[0.15em] text-white/80">Servicios integrados</p><p className="mt-3 text-sm leading-6 text-white/75">Una oferta compacta para resolver desde la operación hasta la innovación.</p></div><div className="bg-[#3C3D9F] p-8 text-white sm:p-10"><p className="font-display text-6xl font-bold tracking-[-0.07em] text-[#7F8BCB]">30–60<span className="text-3xl">+</span></p><p className="mt-12 text-[10px] font-extrabold uppercase tracking-[0.15em] text-white/70">Días para anticipar facturas</p><p className="mt-3 text-sm leading-6 text-white/60">Alternativas de liquidez para cuidar el flujo de caja.</p></div><div className="bg-[#eef0ff] p-8 sm:p-10"><p className="font-display text-6xl font-bold tracking-[-0.07em] text-[#3C3D9F]">01</p><p className="mt-12 text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#3C3D9F]">Partner integral</p><p className="mt-3 text-sm leading-6 text-[#6670a4]">Un mismo equipo para ordenar, analizar y proyectar.</p></div></div></div></section>
+        <section id="numeros" className="scroll-mt-20 bg-[#ffffff] py-14 sm:py-20">
+          <div className="mx-auto max-w-[1320px] px-5 lg:px-10">
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div>
+                <p className="section-label">03 / Números</p>
+                <h2 className="mt-6 max-w-2xl font-display text-4xl font-bold leading-[0.9] tracking-[-0.05em] text-[#3C3D9F] sm:text-6xl">Claridad que se puede medir.</h2>
+              </div>
+              <p className="max-w-sm text-sm leading-6 text-[#6670a4]">La información es más valiosa cuando permite anticipar el siguiente movimiento.</p>
+            </div>
+            <div className="mt-10 grid gap-px bg-[#d9dcf1] sm:grid-cols-3">
+              <NumberCard target={1} label="Partner integral" description="Un mismo equipo para ordenar, analizar y proyectar." className="bg-[#3C3D9F] text-white" numberClass="text-white" />
+              <NumberCard target={7} label="Servicios integrados" description="Una oferta compacta para resolver desde la operación hasta la innovación." className="bg-[#7F8BCB] text-[#3C3D9F]" numberClass="text-[#3C3D9F]" />
+              <NumberCard target={20} prefix="+" label="Empresas confían en nosotros" description="Acompañamos a empresas y pymes con soluciones claras y cercanas." className="bg-[#3C3D9F] text-white" numberClass="text-white" />
+            </div>
+          </div>
+        </section>
 
         <section className="bg-[#3C3D9F] py-20 text-white sm:py-28"><div className="mx-auto flex max-w-[1320px] flex-col justify-between gap-10 px-5 lg:flex-row lg:items-end lg:px-10"><div className="max-w-2xl"><p className="section-label text-[#7F8BCB]">Hablemos</p><h2 className="mt-7 font-display text-4xl font-bold leading-[0.9] tracking-[-0.05em] sm:text-6xl">Tu próximo avance empieza con una conversación.</h2></div><a href={whatsapp} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-3 bg-[#3C3D9F] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[0.13em] text-white hover:-translate-y-0.5">Hablar por WhatsApp <ArrowUpRight size={15} /></a></div></section>
       </main>
