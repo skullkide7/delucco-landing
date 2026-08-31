@@ -256,7 +256,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="w-full max-w-none">
-                <p className="mt-5 w-full max-w-none text-base leading-7 text-[#6670a4]">Nuestro equipo lidera, administra, planifica y supervisa de manera eficiente los procesos contables y financieros de nuestros clientes. Sumamos experiencia profesional y capacidades tecnológicas para convertir cada dato en una decisión.</p>
+                <p className="w-full max-w-none text-base leading-7 text-[#6670a4]">Nuestro equipo lidera, administra, planifica y supervisa de manera eficiente los procesos contables y financieros de nuestros clientes. Sumamos experiencia profesional y capacidades tecnológicas para convertir cada dato en una decisión.</p>
                 <p className="mt-4 w-full max-w-none text-base leading-7 text-[#6670a4]">Trabajamos contigo para dar contexto a la información, anticipar escenarios y construir una gestión más ordenada, simple y preparada para el crecimiento.</p>
               </div>
             </div>
