@@ -237,7 +237,10 @@ export default function Home() {
               <p className="section-label text-[#3C3D9F]">02 / Equipo</p>
               <p className="text-xs leading-5 text-[#6670a4] sm:text-right lg:whitespace-nowrap">Personas y tecnología para acompañar cada decisión.</p>
             </div>
-            <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.64fr)_minmax(0,1.36fr)] lg:gap-8">
+            <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-7">
+              <div className="lg:col-span-2">
+                <h2 className="w-full max-w-none font-display text-4xl font-bold leading-[0.92] tracking-[-0.05em] text-[#3C3D9F] sm:text-6xl">Un equipo que entiende tus números y tu próximo paso.</h2>
+              </div>
               <div className="w-full max-w-[500px]">
                 <div className="relative border border-[#3C3D9F] p-3 sm:p-4">
                   <div className="bg-white p-3 sm:p-4">
@@ -253,7 +256,6 @@ export default function Home() {
                 </div>
               </div>
               <div className="w-full max-w-none">
-                <h2 className="w-full max-w-none font-display text-4xl font-bold leading-[0.92] tracking-[-0.05em] text-[#3C3D9F] sm:text-6xl">Un equipo que entiende tus números y tu próximo paso.</h2>
                 <p className="mt-5 w-full max-w-none text-base leading-7 text-[#6670a4]">Nuestro equipo lidera, administra, planifica y supervisa de manera eficiente los procesos contables y financieros de nuestros clientes. Sumamos experiencia profesional y capacidades tecnológicas para convertir cada dato en una decisión.</p>
                 <p className="mt-4 w-full max-w-none text-base leading-7 text-[#6670a4]">Trabajamos contigo para dar contexto a la información, anticipar escenarios y construir una gestión más ordenada, simple y preparada para el crecimiento.</p>
               </div>

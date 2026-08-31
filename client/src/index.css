@@ -325,7 +325,7 @@ body {
 }
 
 #nosotros h2 {
-  max-width: 31rem;
+  max-width: none;
 }
 
 .contact-form label {
