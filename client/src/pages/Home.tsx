@@ -165,7 +165,7 @@ export default function Home() {
                   <div className="mt-12"><p className="font-display text-4xl font-bold leading-[0.95] tracking-[-0.05em]">De la operación a la visión financiera.</p><div className="mt-7 grid grid-cols-4 gap-3 border-t border-white/15 pt-5">{[["01", "Orden"], ["02", "Análisis"], ["03", "Proyección"], ["04", "Decisión"]].map(([num, label]) => <div key={num}><span className="text-[10px] font-extrabold text-[#7F8BCB]">{num}</span><p className="mt-1 text-[10px] text-white/60">{label}</p></div>)}</div></div>
                 </div>
                                 <FictionalChart />
-<div className="mt-4 flex flex-wrap gap-3"><a href={whatsapp} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-3 bg-white px-5 py-3.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#3C3D9F] transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.97]">Agenda una consulta <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a><a href="#servicios" className="inline-flex items-center gap-3 border border-white/40 px-5 py-3.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-white transition-colors hover:border-white hover:bg-white/10">Explorar servicios <ChevronRight size={15} /></a></div>
+<div className="mt-4 grid grid-cols-2 gap-3"><a href={whatsapp} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-3 bg-white w-full justify-center px-5 py-3.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#3C3D9F] transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.97]">Agenda una consulta <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a><a href="#servicios" className="inline-flex items-center gap-3 border border-white/40 w-full justify-center px-5 py-3.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-white transition-colors hover:border-white hover:bg-white/10">Explorar servicios <ChevronRight size={15} /></a></div>
               </div>
             </div>
           </div>
@@ -173,30 +173,30 @@ export default function Home() {
 
         <section id="servicios" className="scroll-mt-20 bg-[#ffffff] py-14 sm:py-20"><div className="mx-auto max-w-[1320px] px-5 lg:px-10"><div className="grid gap-8 border-b border-[#d9dcf1] pb-10 lg:grid-cols-1 lg:items-start"><p className="section-label">01 / Lo que hacemos</p><div className="max-w-3xl"><h2 className="font-display text-4xl font-bold leading-[0.9] tracking-[-0.05em] text-[#3C3D9F] sm:text-6xl">Somos tus aliados en el mercado</h2><p className="mt-5 max-w-4xl text-base leading-7 text-[#6670a4]">Desde la operación diaria hasta la innovación, combinamos contabilidad, finanzas, asesoría legal y tecnología para que tu empresa encuentre respuestas claras y avance con confianza.</p></div></div><div className="mt-7 grid border-l border-[#d9dcf1] sm:grid-cols-2 lg:grid-cols-3">{services.map((service) => { const Icon = service.icon; return <a key={service.title} href={whatsapp} target="_blank" rel="noreferrer" className="service-card group border-b border-r border-[#d9dcf1] p-6 sm:p-7 lg:min-h-[315px] lg:p-8"><div className="flex items-start justify-between"><span className="text-[11px] font-extrabold tracking-[0.12em] text-[#7F8BCB]">{service.number}</span><Icon size={23} strokeWidth={1.5} className="text-[#3C3D9F] transition-transform duration-300 group-hover:-translate-y-1" /></div><div className="mt-12"><p className="text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#3C3D9F]">{service.tag}</p><h3 className="mt-3 max-w-[280px] font-display text-2xl font-bold leading-[0.98] tracking-[-0.035em] text-[#3C3D9F]">{service.title}</h3><p className="mt-4 max-w-xs text-sm leading-6 text-[#6670a4]">{service.description}</p></div><span className="mt-6 inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#3C3D9F] opacity-0 transition-opacity group-hover:opacity-100">Conversemos <ChevronRight size={14} /></span></a> })}</div></div></section>
 
-        <section id="nosotros" className="scroll-mt-20 bg-[#eef0ff] py-14 sm:py-20">
+        <section id="nosotros" className="scroll-mt-20 bg-[#eef0ff] py-10 sm:py-14">
           <div className="mx-auto max-w-[1320px] px-5 lg:px-10">
-            <div className="mb-8 flex flex-col gap-3 border-b border-[#c7ccef] pb-6 sm:flex-row sm:items-end sm:justify-between">
+            <div className="mb-6 flex flex-col gap-2 border-b border-[#c7ccef] pb-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="section-label text-[#3C3D9F]">02 / Equipo</p>
-              <p className="max-w-xs text-xs leading-5 text-[#6670a4] sm:text-right">Personas y tecnología para acompañar cada decisión.</p>
+              <p className="text-xs leading-5 text-[#6670a4] sm:text-right lg:whitespace-nowrap">Personas y tecnología para acompañar cada decisión.</p>
             </div>
-            <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-              <div className="mx-auto w-full max-w-[500px]">
-                <div className="relative border border-[#3C3D9F] p-3 sm:p-5">
-                  <div className="bg-white p-3 sm:p-5">
+            <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] lg:gap-14">
+              <div className="w-full max-w-[500px]">
+                <div className="relative border border-[#3C3D9F] p-3 sm:p-4">
+                  <div className="bg-white p-3 sm:p-4">
                     <img src="/manus-storage/delucco-equipo_606247f5.png" alt="Equipo de profesionales de Delucco" className="mx-auto block h-auto w-full object-contain" />
                   </div>
                 </div>
-                <div className="relative z-10 -mt-5 ml-4 max-w-[290px] bg-[#3C3D9F] p-4 text-white shadow-lg sm:ml-8 sm:p-5">
+                <div className="relative z-10 -mt-4 ml-4 max-w-[290px] bg-[#3C3D9F] p-4 text-white shadow-lg sm:ml-8 sm:p-5">
                   <BadgeCheck size={20} className="mb-2 text-[#7F8BCB]" />
                   <p className="text-sm leading-5">Contadores, auditores, abogados senior y programadores.</p>
+                </div>
+                <div className="mt-6 grid border-t border-[#c7ccef] sm:grid-cols-3 sm:gap-4">
+                  {principles.map(([num, title, text]) => <div key={num} className="grid grid-cols-[32px_1fr] gap-3 border-b border-[#c7ccef] py-4 sm:block sm:border-b-0 sm:py-4"><span className="font-display text-xl font-bold text-[#3C3D9F]">{num}</span><div><p className="text-sm font-extrabold text-[#3C3D9F]">{title}</p><p className="mt-1 text-xs leading-5 text-[#6670a4]">{text}</p></div></div>)}
                 </div>
               </div>
               <div className="max-w-2xl">
                 <h2 className="max-w-xl font-display text-4xl font-bold leading-[0.92] tracking-[-0.05em] text-[#3C3D9F] sm:text-6xl">Un equipo que entiende tus números y tu próximo paso.</h2>
-                <p className="mt-6 max-w-xl text-base leading-7 text-[#6670a4]">Nuestro equipo lidera, administra, planifica y supervisa de manera eficiente los procesos contables y financieros de nuestros clientes. Sumamos experiencia profesional y capacidades tecnológicas para convertir cada dato en una decisión.</p>
-                <div className="mt-8 grid gap-0 border-t border-[#c7ccef] sm:grid-cols-3 sm:gap-4">
-                  {principles.map(([num, title, text]) => <div key={num} className="grid grid-cols-[32px_1fr] gap-3 border-b border-[#c7ccef] py-4 sm:block sm:border-b-0 sm:py-5"><span className="font-display text-xl font-bold text-[#3C3D9F]">{num}</span><div><p className="text-sm font-extrabold text-[#3C3D9F]">{title}</p><p className="mt-1 text-xs leading-5 text-[#6670a4]">{text}</p></div></div>)}
-                </div>
+                <p className="mt-5 max-w-xl text-base leading-7 text-[#6670a4]">Nuestro equipo lidera, administra, planifica y supervisa de manera eficiente los procesos contables y financieros de nuestros clientes. Sumamos experiencia profesional y capacidades tecnológicas para convertir cada dato en una decisión.</p>
               </div>
             </div>
           </div>
