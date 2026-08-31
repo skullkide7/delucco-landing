@@ -11,6 +11,7 @@ import {
   Code2,
   FileCheck2,
   Menu,
+  Palette,
   Scale,
   X,
 } from "lucide-react";
@@ -30,9 +31,9 @@ const services = [
     number: "02",
     icon: BriefcaseBusiness,
     tag: "Para comenzar",
-    title: "Creación de empresas",
+    title: "Creación de empresas... y asesoría legal",
     description:
-      "Constitución, inicio de actividades y configuración tributaria para partir con una base sólida.",
+      "Constitución, inicio de actividades, configuración tributaria y asesoría legal para partir con una base sólida.",
   },
   {
     number: "03",
@@ -73,6 +74,14 @@ const services = [
     title: "Programación de aplicaciones",
     description:
       "Diseñamos y construimos aplicaciones a medida para que tu operación trabaje mejor.",
+  },
+  {
+    number: "08",
+    icon: Palette,
+    tag: "Identidad y comunicación",
+    title: "Diseño gráfico",
+    description:
+      "Creamos piezas visuales claras y coherentes para comunicar mejor tu marca y tus servicios.",
   },
 ];
 
@@ -132,14 +141,13 @@ export default function Home() {
       </header>
 
       <main>
-        <section id="inicio" className="relative isolate overflow-hidden bg-[#3C3D9F] pb-16 pt-32 text-white sm:pb-24 sm:pt-44">
+        <section id="inicio" className="relative isolate overflow-hidden bg-[#3C3D9F] pb-16 pt-24 text-white sm:pb-24 sm:pt-32">
           <div className="hero-grid absolute inset-0 opacity-60" />
           <div className="absolute -right-40 top-20 h-[520px] w-[520px] rounded-full bg-[#3C3D9F]/20 blur-3xl" />
           <div className="relative mx-auto grid max-w-[1320px] gap-14 px-5 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:px-10">
             <div className="max-w-4xl">
-              <p className="mb-7 flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[0.21em] text-[#7F8BCB]"><span className="h-px w-10 bg-[#7F8BCB]" /> Consultoría · Auditoría · Finanzas</p>
               <h1 className="max-w-4xl font-display text-[clamp(3.6rem,7.5vw,8.5rem)] font-bold leading-[0.84] tracking-[-0.065em]">Las cuentas claras abren nuevas posibilidades.</h1>
-              <p className="mt-8 max-w-xl text-base leading-7 text-white/70 sm:text-lg">Un partner para ordenar tu operación, anticipar escenarios y transformar buenas ideas en negocios que avanzan.</p>
+              <p className="mt-8 max-w-xl text-base leading-7 text-white/70 sm:text-lg">Hacemos contabilidad y finanzas con una mirada práctica. Sumamos asesoría legal, programación de aplicaciones y automatización con Inteligencia Artificial para que tu empresa opere mejor, decida con información y avance con más claridad.</p>
               <div className="mt-10 flex flex-wrap gap-3"><a href={whatsapp} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-3 bg-[#3C3D9F] px-6 py-4 text-[10px] font-extrabold uppercase tracking-[0.13em] text-white transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.97]">Agenda una consulta <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a><a href="#servicios" className="inline-flex items-center gap-3 border border-white/30 px-6 py-4 text-[10px] font-extrabold uppercase tracking-[0.13em] text-white hover:border-white">Explorar servicios <ChevronRight size={15} /></a></div>
             </div>
             <div className="relative mx-auto w-full max-w-[430px] lg:mx-0 lg:ml-auto"><div className="absolute -left-8 -top-8 h-28 w-28 border border-[#3C3D9F]/60" /><div className="relative border border-white/20 bg-white/[0.08] p-6 backdrop-blur-sm sm:p-8"><div className="flex items-start justify-between"><span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#7F8BCB]">Delucco / 2026</span><BarChart3 className="text-[#7F8BCB]" size={21} /></div><div className="mt-20"><p className="font-display text-4xl font-bold leading-[0.95] tracking-[-0.05em]">De la operación a la visión.</p><div className="mt-8 grid grid-cols-3 gap-3 border-t border-white/15 pt-5">{[["01", "Orden"], ["02", "Análisis"], ["03", "Proyección"]].map(([num, label]) => <div key={num}><span className="text-[10px] font-extrabold text-[#7F8BCB]">{num}</span><p className="mt-1 text-[10px] text-white/60">{label}</p></div>)}</div></div></div></div>
@@ -188,7 +196,7 @@ export default function Home() {
             </div>
             <div className="mt-10 grid gap-px bg-[#d9dcf1] sm:grid-cols-3">
               <NumberCard target={1} label="Partner integral" description="Un mismo equipo para ordenar, analizar y proyectar." className="bg-[#3C3D9F] text-white" numberClass="text-white" />
-              <NumberCard target={7} label="Servicios integrados" description="Una oferta compacta para resolver desde la operación hasta la innovación." className="bg-[#7F8BCB] text-[#3C3D9F]" numberClass="text-[#3C3D9F]" />
+              <NumberCard target={7} label="Servicios integrados" description="Una oferta compacta para resolver desde la operación hasta la innovación." className="bg-[#7F8BCB] text-white" numberClass="text-white" />
               <NumberCard target={20} prefix="+" label="Empresas confían en nosotros" description="Acompañamos a empresas y pymes con soluciones claras y cercanas." className="bg-[#3C3D9F] text-white" numberClass="text-white" />
             </div>
           </div>
