@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   BadgeCheck,
@@ -16,7 +16,6 @@ import {
   Palette,
   Scale,
   X,
-  Upload,
   Youtube,
 } from "lucide-react";
 
@@ -115,60 +114,16 @@ function NumberCard({ target, prefix = "", label, description, className, number
   return <div className={`${className} p-7 sm:p-9`}><p className={`font-display text-6xl font-bold tracking-[-0.07em] sm:text-7xl ${numberClass}`}>{prefix}{String(count).padStart(2, "0")}</p><p className="mt-10 text-[10px] font-extrabold uppercase tracking-[0.15em] opacity-90">{label}</p><p className="mt-3 max-w-xs text-sm leading-6 opacity-75">{description}</p></div>;
 }
 
-const VIDEO_DB = "delucco-short-videos";
+// Videos fijos, provistos por Delucco — los visitantes nunca cargan nada acá,
+// solo los reproducen. El orden entre los tres no importa.
+const shortVideos = ["/videos/delucco-3.mp4", "/videos/impuestos-1.mp4", "/videos/reforma-1.mp4"];
 
-function openVideoDb() {
-  return new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open(VIDEO_DB, 1);
-    request.onupgradeneeded = () => request.result.createObjectStore("videos");
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
-
-async function saveVideo(key: string, file: File) {
-  const db = await openVideoDb();
-  await new Promise<void>((resolve, reject) => { const request = db.transaction("videos", "readwrite").objectStore("videos").put({ blob: file, name: file.name }, key); request.onsuccess = () => resolve(); request.onerror = () => reject(request.error); });
-  db.close();
-}
-
-async function getVideo(key: string): Promise<{ blob: Blob; name: string } | null> {
-  const db = await openVideoDb();
-  const result = await new Promise<{ blob: Blob; name: string } | undefined>((resolve, reject) => { const request = db.transaction("videos", "readonly").objectStore("videos").get(key); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
-  db.close();
-  return result ?? null;
-}
-
-async function removeVideo(key: string) {
-  const db = await openVideoDb();
-  await new Promise<void>((resolve, reject) => { const request = db.transaction("videos", "readwrite").objectStore("videos").delete(key); request.onsuccess = () => resolve(); request.onerror = () => reject(request.error); });
-  db.close();
-}
-
-function VideoShortCard({ number }: { number: string }) {
-  const key = `short-${number}`;
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [preview, setPreview] = useState<string | null>(null);
-  const [fileName, setFileName] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-    getVideo(key).then((saved) => { if (active && saved) { setPreview(URL.createObjectURL(saved.blob)); setFileName(saved.name); } }).catch(() => undefined);
-    return () => { active = false; };
-  }, [key]);
-
-  const handleFile = async (file?: File) => {
-    if (!file) return;
-    setSaving(true);
-    try { await saveVideo(key, file); setPreview((previous) => { if (previous) URL.revokeObjectURL(previous); return URL.createObjectURL(file); }); setFileName(file.name); } finally { setSaving(false); }
-  };
-
-  const clearVideo = async () => { await removeVideo(key); setPreview((previous) => { if (previous) URL.revokeObjectURL(previous); return null; }); setFileName(null); if (inputRef.current) inputRef.current.value = ""; };
-
-  if (preview) return <div className="short-card short-card-filled group"><video src={preview} aria-label={`Short ${number}`} className="h-full w-full object-cover" controls muted loop playsInline autoPlay /><div className="short-card-actions"><span title={fileName ?? "Video cargado"}>{saving ? "Guardando…" : fileName}</span><div><label className="short-action">Reemplazar<input ref={inputRef} type="file" accept=".mov,video/quicktime,video/mp4,video/webm" className="sr-only" onChange={(event) => handleFile(event.target.files?.[0])} /></label><button type="button" className="short-action" onClick={clearVideo}>Eliminar</button></div></div></div>;
-
-  return <label className="short-card group"><input ref={inputRef} type="file" accept=".mov,video/quicktime,video/mp4,video/webm" className="sr-only" onChange={(event) => handleFile(event.target.files?.[0])} /><span className="short-number">{number}</span><Upload size={22} className="text-[#3C3D9F] transition-transform group-hover:-translate-y-1" /><span className="mt-3 text-[9px] font-extrabold uppercase tracking-[0.15em] text-[#3C3D9F]">Cargar video</span><span className="mt-1 text-center text-xs text-[#6670a4]">MOV recomendado · MP4 · WebM</span></label>;
+function VideoShortCard({ src }: { src: string }) {
+  return (
+    <div className="short-card short-card-filled">
+      <video src={src} className="h-full w-full object-cover" controls muted loop playsInline />
+    </div>
+  );
 }
 
 function FictionalChart() {
@@ -191,7 +146,7 @@ export default function Home() {
       <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled || menuOpen ? "border-b border-[#d9d2c8] bg-[#ffffff]/95 shadow-[0_10px_30px_rgba(32,44,59,0.06)] backdrop-blur-md" : "bg-transparent"}`}>
         <div className="mx-auto flex h-[78px] max-w-[1320px] items-center justify-between px-5 lg:px-10">
           <a href="#inicio" aria-label="Delucco, inicio" className="flex items-center">
-            <img src="/manus-storage/delucco-logo_f518a5bd.png" alt="Delucco" className={`h-9 w-auto object-contain ${scrolled || menuOpen ? "brightness-0" : ""}`} />
+            <img src="/delucco-logo.png" alt="Delucco" className={`h-9 w-auto object-contain ${scrolled || menuOpen ? "brightness-0" : ""}`} />
           </a>
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Navegación principal">
             {[["Servicios", "#servicios"], ["Nosotros", "#nosotros"], ["Misión / visión", "#mision-vision"], ["Contacto", "#contacto"]].map(([label, href]) => (
@@ -241,7 +196,7 @@ export default function Home() {
               <div className="w-full max-w-[500px]">
                 <div className="relative border border-[#3C3D9F] p-3 sm:p-4">
                   <div className="bg-white p-3 sm:p-4">
-                    <img src="/manus-storage/delucco-equipo_606247f5.png" alt="Equipo de profesionales de Delucco" className="mx-auto block h-auto w-full object-contain" />
+                    <img src="/delucco-equipo.png" alt="Equipo de profesionales de Delucco" className="mx-auto block h-auto w-full object-contain" />
                   </div>
                 </div>
                 <div className="relative z-10 -mt-4 ml-4 max-w-[290px] bg-[#3C3D9F] p-4 text-white shadow-lg sm:ml-8 sm:p-5">
@@ -278,9 +233,7 @@ export default function Home() {
                 <button type="submit" className="mt-2 inline-flex w-fit items-center gap-3 bg-[#3C3D9F] px-6 py-3.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-white transition-transform hover:-translate-y-0.5 active:scale-[0.97]">Enviar consulta <ArrowUpRight size={15} /></button>
               </form>
               <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-3">
-                <VideoShortCard number="01" />
-                <VideoShortCard number="02" />
-                <VideoShortCard number="03" />
+                {shortVideos.map((src) => <VideoShortCard key={src} src={src} />)}
               </div>
             </div>
           </div>

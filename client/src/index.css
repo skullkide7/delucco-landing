@@ -405,54 +405,6 @@ body {
   min-height: 100%;
 }
 
-.short-card-actions {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  display: grid;
-  gap: 0.5rem;
-  background: rgb(48 49 139 / 88%);
-  padding: 0.65rem;
-  color: white;
-  font-size: 0.6rem;
-}
-
-.short-card-actions > span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.short-card-actions > div {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.short-action {
-  cursor: pointer;
-  color: #cbd0ff;
-  font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.short-action:hover {
-  color: white;
-}
-
-.short-number {
-  position: absolute;
-  align-self: flex-start;
-  top: 1rem;
-  left: 1rem;
-  color: #7F8BCB;
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
