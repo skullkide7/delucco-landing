@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
+  AlertTriangle,
   ArrowUpRight,
   BadgeCheck,
   BarChart3,
@@ -15,9 +16,12 @@ import {
   Menu,
   Palette,
   Scale,
+  ShieldCheck,
   X,
   Youtube,
 } from "lucide-react";
+import { addDoc, collection, onSnapshot } from "firebase/firestore";
+import { db } from "@/lib/firebase";
 
 const whatsapp = "https://wa.me/56949610802";
 
@@ -126,6 +130,67 @@ function VideoShortCard({ src }: { src: string }) {
   );
 }
 
+const CONTACT_EMPTY = { nombre: "", empresa: "", correo: "", telefono: "", servicio: "", mensaje: "" };
+
+function ContactForm() {
+  const [f, setF] = useState(CONTACT_EMPTY);
+  const [estado, setEstado] = useState<"editando" | "enviando" | "enviado" | "error">("editando");
+  const [error, setError] = useState("");
+  const set = (k: keyof typeof CONTACT_EMPTY) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setF((prev) => ({ ...prev, [k]: e.target.value }));
+  const unsubRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => () => unsubRef.current?.(), []);
+
+  const enviar = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (estado === "enviando") return;
+    setEstado("enviando"); setError("");
+    try {
+      const ref = await addDoc(collection(db, "contactosWeb"), f);
+      const timeout = setTimeout(() => {
+        unsubRef.current?.();
+        setError("Esto está tardando más de lo normal, pero tu mensaje puede llegar igual en unos segundos más.");
+        setEstado("error");
+      }, 40000);
+      unsubRef.current = onSnapshot(ref, (snap) => {
+        const d = snap.data();
+        if (d?.estado === "enviado") {
+          clearTimeout(timeout); unsubRef.current?.();
+          setEstado("enviado");
+        } else if (d?.estado === "error") {
+          clearTimeout(timeout); unsubRef.current?.();
+          setError(d.error || "No se pudo enviar el mensaje.");
+          setEstado("error");
+        }
+      });
+    } catch {
+      setError("No se pudo enviar el mensaje. Intenta de nuevo o escríbenos directo a contacto@delucco.cl.");
+      setEstado("error");
+    }
+  };
+
+  if (estado === "enviado") {
+    return (
+      <div className="contact-form grid place-items-start gap-3 rounded-sm border border-[#3C3D9F]/20 bg-white p-8">
+        <ShieldCheck size={28} className="text-[#3C3D9F]" />
+        <p className="font-display text-2xl font-bold text-[#3C3D9F]">Tu mensaje llegó a nuestro equipo.</p>
+        <p className="text-sm leading-6 text-[#6670a4]">Te contactaremos a la brevedad a {f.correo}.</p>
+      </div>
+    );
+  }
+
+  return (
+    <form className="contact-form grid gap-4" onSubmit={enviar}>
+      <div className="grid gap-4 sm:grid-cols-2"><label>Nombre y apellido<input required type="text" placeholder="Tu nombre" value={f.nombre} onChange={set("nombre")} /></label><label>Empresa<input required type="text" placeholder="Nombre de tu empresa" value={f.empresa} onChange={set("empresa")} /></label></div>
+      <div className="grid gap-4 sm:grid-cols-2"><label>Correo electrónico<input required type="email" placeholder="correo@empresa.cl" value={f.correo} onChange={set("correo")} /></label><label>Teléfono<input type="tel" placeholder="+56 9" value={f.telefono} onChange={set("telefono")} /></label></div>
+      <label>Servicio de interés<select value={f.servicio} onChange={set("servicio")}><option value="" disabled>Selecciona una opción</option>{services.map((service) => <option key={service.title}>{service.title}</option>)}</select></label>
+      <label>Mensaje<textarea required rows={4} placeholder="¿En qué podemos ayudarte?" value={f.mensaje} onChange={set("mensaje")} /></label>
+      {estado === "error" && <div className="flex items-start gap-2 text-xs leading-5 text-[#b8433f]"><AlertTriangle size={15} className="mt-0.5 shrink-0" /><span>{error}</span></div>}
+      <button type="submit" disabled={estado === "enviando"} className="mt-2 inline-flex w-fit items-center gap-3 bg-[#3C3D9F] px-6 py-3.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-white transition-transform hover:-translate-y-0.5 active:scale-[0.97] disabled:opacity-60">{estado === "enviando" ? "Enviando…" : "Enviar consulta"} <ArrowUpRight size={15} /></button>
+    </form>
+  );
+}
+
 function FictionalChart() {
   return <div className="fictional-chart mt-5 border border-white/15 bg-[#30318b]/75 p-4 backdrop-blur-sm sm:p-5" aria-label="Gráfico ficticio de evolución mensual de rentabilidad y ventas"><div className="flex items-start justify-between gap-4"><div><p className="mt-1 text-sm font-bold text-white">Evolución de rentabilidad / ventas</p></div><span className="text-[9px] font-bold text-white/50">2026</span></div><div className="relative mt-4 h-[104px]"><div className="absolute left-0 top-0 flex h-full flex-col justify-between text-[8px] text-white/45"><span>30%</span><span>20%</span><span>10%</span><span>0%</span></div><svg viewBox="0 0 520 105" preserveAspectRatio="none" className="ml-8 h-full w-[calc(100%-32px)] overflow-visible"><path d="M0 86 L65 78 L130 81 L195 62 L260 67 L325 48 L390 54 L455 30 L520 20" fill="none" stroke="#7F8BCB" strokeWidth="3" strokeLinecap="round" className="chart-line" /><path d="M0 86 L65 78 L130 81 L195 62 L260 67 L325 48 L390 54 L455 30 L520 20 L520 105 L0 105 Z" fill="url(#chartFill)" opacity=".18" /><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#7F8BCB" /><stop offset="100%" stopColor="#7F8BCB" stopOpacity="0" /></linearGradient></defs>{[[0,86],[65,78],[130,81],[195,62],[260,67],[325,48],[390,54],[455,30],[520,20]].map(([cx, cy]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="3.5" fill="#ffffff" className="chart-dot" />)}</svg></div><div className="ml-8 mt-1 flex justify-between text-[8px] text-white/45"><span>Ene</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div></div>;
 }
@@ -225,13 +290,7 @@ export default function Home() {
               <p className="max-w-xs text-sm leading-6 text-[#6670a4] sm:text-right">Cuéntanos brevemente tu desafío y te contactaremos para orientarte.</p>
             </div>
             <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
-              <form className="contact-form grid gap-4" onSubmit={(event) => event.preventDefault()}>
-                <div className="grid gap-4 sm:grid-cols-2"><label>Nombre y apellido<input required type="text" placeholder="Tu nombre" /></label><label>Empresa<input required type="text" placeholder="Nombre de tu empresa" /></label></div>
-                <div className="grid gap-4 sm:grid-cols-2"><label>Correo electrónico<input required type="email" placeholder="correo@empresa.cl" /></label><label>Teléfono<input type="tel" placeholder="+56 9" /></label></div>
-                <label>Servicio de interés<select defaultValue=""><option value="" disabled>Selecciona una opción</option>{services.map((service) => <option key={service.title}>{service.title}</option>)}</select></label>
-                <label>Mensaje<textarea required rows={4} placeholder="¿En qué podemos ayudarte?" /></label>
-                <button type="submit" className="mt-2 inline-flex w-fit items-center gap-3 bg-[#3C3D9F] px-6 py-3.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-white transition-transform hover:-translate-y-0.5 active:scale-[0.97]">Enviar consulta <ArrowUpRight size={15} /></button>
-              </form>
+              <ContactForm />
               <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-3">
                 {shortVideos.map((src) => <VideoShortCard key={src} src={src} />)}
               </div>
