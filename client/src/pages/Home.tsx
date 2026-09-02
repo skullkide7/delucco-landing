@@ -125,7 +125,7 @@ const shortVideos = ["/videos/delucco-3.mp4", "/videos/impuestos-1.mp4", "/video
 function VideoShortCard({ src }: { src: string }) {
   return (
     <div className="short-card short-card-filled">
-      <video src={src} className="h-full w-full object-cover" controls muted loop playsInline />
+      <video src={src} className="h-full w-full object-cover" controls autoPlay muted loop playsInline />
     </div>
   );
 }
