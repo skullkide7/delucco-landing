@@ -210,12 +210,23 @@ function FictionalChart() {
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // El atributo autoPlay del <video> no siempre alcanza a disparar el
+  // primer play() del navegador (visto en vivo: el video del hero quedaba
+  // pausado en el frame 1 pese a tener autoPlay+muted+playsInline) — se
+  // fuerza acá explícitamente al montar. .catch() silencioso porque, si
+  // algún navegador igual lo bloquea, el poster/primer frame queda
+  // mostrado igual, sin un error en consola por algo puramente cosmético.
+  useEffect(() => {
+    heroVideoRef.current?.play().catch(() => {});
   }, []);
 
   return (
@@ -251,8 +262,8 @@ export default function Home() {
               <div className="relative w-full max-w-[500px] lg:ml-auto">
                 <div className="absolute -left-8 -top-8 h-24 w-24 border border-[#7F8BCB]/60" />
                 <div className="relative border border-white/20 bg-white/[0.08] p-6 backdrop-blur-sm sm:p-8">
-                  <div className="flex items-start justify-between"><span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#7F8BCB]">Delucco / 2026</span><BarChart3 className="text-[#7F8BCB]" size={21} /></div>
-                  <div className="mt-12"><p className="font-display text-4xl font-bold leading-[0.95] tracking-[-0.05em]">De la operación a la visión financiera.</p><div className="mt-7 grid grid-cols-4 gap-3 border-t border-white/15 pt-5">{[["01", "Orden"], ["02", "Análisis"], ["03", "Proyección"], ["04", "Decisión"]].map(([num, label]) => <div key={num}><span className="text-[10px] font-extrabold text-[#7F8BCB]">{num}</span><p className="mt-1 text-[10px] text-white/60">{label}</p></div>)}</div></div>
+                  <div className="flex items-start justify-between"><span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#7F8BCB]">Delucco / 2026</span><Bot className="text-[#7F8BCB]" size={21} /></div>
+                  <div className="mt-6 flex flex-col items-center"><video ref={heroVideoRef} src="/videos/deluquito-alive.mp4" autoPlay loop muted playsInline className="h-[190px] w-auto rounded-sm" /><p className="mt-6 text-center font-display text-2xl font-bold leading-[1.08] tracking-[-0.03em]">Inteligencia artificial aplicada a las finanzas de tu negocio.</p></div>
                 </div>
                                 <FictionalChart />
 <div className="mt-4 grid grid-cols-2 gap-3"><a href={whatsapp} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-3 bg-white w-full justify-center px-5 py-3.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#3C3D9F] transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.97]">Agenda una consulta <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a><a href="#servicios" className="inline-flex items-center gap-3 border border-white/40 w-full justify-center px-5 py-3.5 text-[10px] font-extrabold uppercase tracking-[0.13em] text-white transition-colors hover:border-white hover:bg-white/10">Explorar servicios <ChevronRight size={15} /></a></div>
