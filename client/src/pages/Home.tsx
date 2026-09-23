@@ -270,9 +270,9 @@ export default function Home() {
                   <div className="h-[190px] w-[190px] shrink-0 overflow-hidden border border-white/20">
                     <video ref={heroVideoRef} src="/videos/deluquito-despierto.mp4" autoPlay loop muted playsInline className="h-full w-full object-cover" />
                   </div>
-                  <div className="flex flex-1 flex-col justify-between border border-white/20 bg-white/[0.08] p-5 backdrop-blur-sm">
+                  <div className="flex flex-1 flex-col border border-white/20 bg-white/[0.08] p-5 backdrop-blur-sm">
                     <div className="flex items-start justify-between"><span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#7F8BCB]">Delucco / 2026</span><Bot className="text-[#7F8BCB]" size={18} /></div>
-                    <p className="font-display text-xl font-bold leading-[1.15] tracking-[-0.02em]">Inteligencia artificial aplicada a las finanzas de tu negocio.</p>
+                    <div className="flex flex-1 items-center"><p className="font-display text-xl font-bold leading-[1.15] tracking-[-0.02em]">Inteligencia artificial aplicada a las finanzas de tu negocio.</p></div>
                   </div>
                 </div>
                                 <FictionalChart />
