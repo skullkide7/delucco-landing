@@ -267,9 +267,10 @@ export default function Home() {
                       (bg-white/[0.08]) alrededor del video, que no calza con el
                       fondo real del clip. object-cover + overflow-hidden hace
                       que el video llene la caja exacto, sin descuadre. */}
-                  <div className="h-[190px] w-[190px] shrink-0 overflow-hidden border border-white/20">
+                  <a href="https://portal.delucco.cl" target="_blank" rel="noreferrer" aria-label="Iniciar sesión en el portal de clientes"
+                    className="block h-[190px] w-[190px] shrink-0 overflow-hidden border border-white/20 transition-opacity hover:opacity-90">
                     <video ref={heroVideoRef} src="/videos/deluquito-despierto.mp4" autoPlay loop muted playsInline className="h-full w-full object-cover" />
-                  </div>
+                  </a>
                   <div className="flex flex-1 flex-col border border-white/20 bg-white/[0.08] p-5 backdrop-blur-sm">
                     <div className="flex items-start justify-between"><span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#7F8BCB]">Delucco / 2026</span><Bot className="text-[#7F8BCB]" size={18} /></div>
                     <div className="flex flex-1 items-center"><p className="font-display text-xl font-bold leading-[1.15] tracking-[-0.02em]">Inteligencia artificial aplicada a las finanzas de tu negocio.</p></div>
