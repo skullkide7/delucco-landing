@@ -67,31 +67,29 @@ const secciones: [string, JSX.Element][] = [
     <>
       <p>
         Si nos escribes por WhatsApp al +56 9 4961 0802, identificamos tu empresa por el número de
-        teléfono que tu contador registró en tu ficha. Si el número está registrado, Deluquito te
-        responde con datos de la contabilidad de esa empresa. Si no está registrado, te avisamos
-        que no encontramos tu ficha y un contador de nuestro equipo revisa tu mensaje para
-        contactarte.
+        teléfono. Si logramos identificar tu cuenta como cliente de Delucco, Deluquito te responde
+        con datos de la contabilidad de tu propia empresa — nunca de otra. Si no logramos
+        identificarte, te avisamos que no encontramos tu registro y un contador de nuestro equipo
+        revisa tu mensaje para contactarte.
       </p>
       <p>
-        Deluquito funciona sobre un modelo de lenguaje de Google (Gemini). El texto de tu pregunta
-        se envía a Google para generar la respuesta, junto con los datos contables de tu propia
-        empresa necesarios para responderla — nunca los de otra empresa, ni tus claves de acceso.
-        Las conversaciones se guardan en nuestra base de datos (Firebase/Google Cloud) para poder
-        seguir el hilo de la conversación y por un límite diario de uso.
+        Deluquito funciona con tecnología de inteligencia artificial de un proveedor externo
+        especializado. El texto de tu pregunta se procesa junto con los datos contables de tu
+        propia empresa necesarios para responderla — nunca tus claves de acceso, ni la contabilidad
+        de otra empresa. Las conversaciones quedan guardadas para poder seguir el hilo y aplicar un
+        límite diario de uso.
       </p>
     </>,
   ],
   [
     "5. Con quién compartimos tus datos",
     <>
-      <p>Para operar el portal y la atención por WhatsApp, trabajamos con estos proveedores, que procesan datos por nuestro encargo:</p>
-      <ul>
-        <li><b>Google (Firebase / Google Cloud):</b> hosting, base de datos, autenticación y almacenamiento de archivos.</li>
-        <li><b>Google (Gemini):</b> el modelo de IA detrás de Deluquito.</li>
-        <li><b>Meta (WhatsApp Business Platform):</b> el envío y recepción de mensajes de WhatsApp.</li>
-        <li><b>Resend:</b> el envío de nuestros correos (avisos, confirmaciones, formularios de contacto).</li>
-        <li><b>Flow:</b> el procesamiento de pagos por transferencia o tarjeta.</li>
-      </ul>
+      <p>
+        Para operar el portal y la atención por WhatsApp trabajamos con proveedores externos, que
+        procesan datos por nuestro encargo y solo para prestarnos ese servicio: infraestructura y
+        almacenamiento en la nube, inteligencia artificial, la plataforma de mensajería de
+        WhatsApp, envío de correo electrónico, y procesamiento de pagos.
+      </p>
       <p>No compartimos tus datos con nadie más, salvo que la ley nos obligue.</p>
     </>,
   ],
