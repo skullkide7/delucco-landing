@@ -198,6 +198,30 @@ body {
   color: #3C3D9F;
 }
 
+.prose-privacidad p {
+  margin: 0 0 0.9em;
+}
+.prose-privacidad p:last-child {
+  margin-bottom: 0;
+}
+.prose-privacidad ul {
+  margin: 0 0 0.9em;
+  padding-left: 1.25em;
+  list-style: disc;
+}
+.prose-privacidad li {
+  margin: 0 0 0.4em;
+}
+.prose-privacidad a {
+  color: #3C3D9F;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-privacidad b {
+  font-weight: 700;
+  color: #3C3D9F;
+}
+
 .hero-grid {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
