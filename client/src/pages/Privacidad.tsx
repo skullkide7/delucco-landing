@@ -58,7 +58,7 @@ const secciones: [string, JSX.Element][] = [
         <li>Cumplir obligaciones legales y tributarias como firma de auditoría.</li>
       </ul>
       <p>
-        Nunca vendemos tus datos ni los usamos para publicidad de terceros.
+        Nunca vendemos tus datos ni los usamos para publicidad de terceros, sin tu autorización.
       </p>
     </>,
   ],
