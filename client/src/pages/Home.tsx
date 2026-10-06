@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { addDoc, collection, onSnapshot } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+import IndicadoresBar from "@/components/IndicadoresBar";
 
 const whatsapp = "https://wa.me/56949610802";
 
@@ -249,17 +250,17 @@ export default function Home() {
 
       <a href={whatsapp} target="_blank" rel="noreferrer" aria-label="Contactar por WhatsApp" className="whatsapp-float"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3.5a12.5 12.5 0 0 0-10.8 18.8L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5Zm0 22.7c-2 0-3.9-.6-5.5-1.7l-.4-.3-3.8 1 1-3.7-.3-.4A10.3 10.3 0 1 1 16 26.2Zm5.7-7.7c-.3-.2-1.7-.9-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.8-3.2-.3-.5.3-.5.8-1.6.1-.2.1-.4 0-.6-.1-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7 2 .8 2.7.9 3.7.8.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.2-.1-.4-.2-.9-.4Z" /></svg><span className="sr-only">WhatsApp</span></a>
       <main>
-        <section id="inicio" className="relative isolate overflow-hidden bg-[#3C3D9F] pb-10 pt-20 text-white sm:pb-12 sm:pt-28">
+        <section id="inicio" className="relative isolate overflow-hidden bg-[#3C3D9F] pb-10 pt-20 text-white sm:pb-12 sm:pt-24">
           <div className="hero-grid absolute inset-0 opacity-60" />
           <div className="absolute -right-40 top-20 h-[520px] w-[520px] rounded-full bg-[#7F8BCB]/20 blur-3xl" />
           <div className="relative mx-auto max-w-[1320px] px-5 lg:px-10">
-            <div className="hero-socials mb-8 hidden items-center justify-end gap-2 lg:flex"><SocialIcons /></div>
-            <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(390px,0.92fr)] lg:gap-14">
-              <div className="max-w-4xl">
+            <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(390px,0.92fr)] lg:gap-x-14 lg:gap-y-0">
+              <div className="hero-socials -mb-4 flex max-w-full flex-col items-end gap-2 lg:col-start-2 lg:row-start-1 lg:mb-0"><IndicadoresBar /><div className="hidden items-center gap-2 lg:flex"><SocialIcons /></div></div>
+              <div className="max-w-4xl lg:col-start-1 lg:row-span-2 lg:row-start-1">
                 <h1 className="max-w-4xl font-display text-[clamp(3.6rem,7.5vw,8.5rem)] font-bold leading-[0.84] tracking-[-0.065em]">Las cuentas claras abren nuevas posibilidades.</h1>
                 <p className="mt-7 max-w-xl text-base leading-7 text-white/70 sm:text-lg">Hacemos contabilidad y finanzas con una mirada práctica. Sumamos asesoría legal, programación de aplicaciones y automatización con Inteligencia Artificial para que tu empresa opere mejor, decida con información y avance con más claridad.</p>
               </div>
-              <div className="relative w-full max-w-[500px] lg:ml-auto">
+              <div className="relative w-full max-w-[500px] lg:ml-auto lg:col-start-2 lg:row-start-2">
                 <div className="absolute -left-8 -top-8 h-24 w-24 border border-[#7F8BCB]/60" />
                 <div className="flex gap-4">
                   {/* Caja del video: sin padding ni fondo propio — cualquiera de
