@@ -70,6 +70,7 @@ function useIndicadores() {
 
 const pesos = (n: number, dec: number) => "$" + n.toLocaleString("es-CL", { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
+/** Indicadores del día en una caja del mismo alto que los íconos de redes (36px). */
 export default function IndicadoresBar() {
   const eco = useIndicadores();
   const items = [
@@ -79,15 +80,14 @@ export default function IndicadoresBar() {
   ];
 
   return (
-    <div className="fixed inset-x-0 top-0 z-[60] flex h-8 items-center bg-[#30318b] text-white" aria-label="Indicadores económicos del día" title="Fuente: mindicador.cl">
-      <div className="mx-auto flex w-full max-w-[1320px] items-center justify-center gap-4 overflow-hidden px-5 text-[11px] font-bold tracking-[0.02em] sm:justify-end sm:gap-6 lg:px-10">
-        {items.map((it) => (
-          <span key={it.n} className="flex items-center gap-1.5 whitespace-nowrap">
-            <span className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#7F8BCB]">{it.n}</span>
-            <span>{it.v || "—"}</span>
-          </span>
-        ))}
-      </div>
+    <div className="flex h-9 items-center gap-4 border border-white/30 px-3 text-[11px] font-bold tracking-[0.02em] text-white whitespace-nowrap" aria-label="Indicadores económicos del día" title="Fuente: mindicador.cl">
+      {items.map((it, i) => (
+        <span key={it.n} className="flex items-center gap-1.5">
+          {i > 0 && <span aria-hidden="true" className="mr-2.5 h-3.5 w-px bg-white/30" />}
+          <span className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-white/60">{it.n}</span>
+          <span>{it.v || "—"}</span>
+        </span>
+      ))}
     </div>
   );
 }
