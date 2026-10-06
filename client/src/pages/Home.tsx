@@ -254,7 +254,7 @@ export default function Home() {
           <div className="hero-grid absolute inset-0 opacity-60" />
           <div className="absolute -right-40 top-20 h-[520px] w-[520px] rounded-full bg-[#7F8BCB]/20 blur-3xl" />
           <div className="relative mx-auto max-w-[1320px] px-5 lg:px-10">
-            <div className="hero-socials mb-8 flex items-center justify-end gap-2"><IndicadoresBar /><div className="hidden items-center gap-2 lg:flex"><SocialIcons /></div></div>
+            <div className="hero-socials mb-4 flex max-w-full flex-col items-end gap-2 lg:mb-0"><IndicadoresBar /><div className="hidden items-center gap-2 lg:flex"><SocialIcons /></div></div>
             <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(390px,0.92fr)] lg:gap-14">
               <div className="max-w-4xl">
                 <h1 className="max-w-4xl font-display text-[clamp(3.6rem,7.5vw,8.5rem)] font-bold leading-[0.84] tracking-[-0.065em]">Las cuentas claras abren nuevas posibilidades.</h1>

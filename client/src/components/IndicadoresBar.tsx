@@ -70,7 +70,7 @@ function useIndicadores() {
 
 const pesos = (n: number, dec: number) => "$" + n.toLocaleString("es-CL", { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
-/** Indicadores del día en una caja del mismo alto que los íconos de redes (36px). */
+/** Indicadores del día, en una línea de 24px encima de los íconos de redes. */
 export default function IndicadoresBar() {
   const eco = useIndicadores();
   const items = [
@@ -80,7 +80,7 @@ export default function IndicadoresBar() {
   ];
 
   return (
-    <div className="flex h-9 items-center gap-4 border border-white/30 px-3 text-[11px] font-bold tracking-[0.02em] text-white whitespace-nowrap" aria-label="Indicadores económicos del día" title="Fuente: mindicador.cl">
+    <div className="flex h-6 max-w-full items-center gap-3 px-1 text-[11px] font-bold tracking-[0.02em] text-white whitespace-nowrap" aria-label="Indicadores económicos del día" title="Fuente: mindicador.cl">
       {items.map((it, i) => (
         <span key={it.n} className="flex items-center gap-1.5">
           {i > 0 && <span aria-hidden="true" className="mr-2.5 h-3.5 w-px bg-white/30" />}
