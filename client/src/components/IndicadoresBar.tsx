@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { useT } from "@/hooks/useT";
 
 // UF, dólar y euro del día desde mindicador.cl (pública, sin clave, con CORS abierto).
 // Misma lógica que el portal (deluccoapp, "Indicadores económicos del día"): se guarda en
@@ -70,17 +72,40 @@ function useIndicadores() {
 
 const pesos = (n: number, dec: number) => "$" + n.toLocaleString("es-CL", { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
+/** Selector ES/EN, a la izquierda del texto UF dentro de la misma barra. */
+function LanguageSwitch() {
+  const { language, toggleLanguage } = useLanguage();
+  const t = useT();
+
+  return (
+    <button
+      type="button"
+      onClick={toggleLanguage}
+      aria-label={t.indicadores.idioma}
+      title={t.indicadores.idioma}
+      className="flex items-center gap-1 pr-1 text-[9px] font-extrabold uppercase tracking-[0.14em] text-white/60 transition-colors hover:text-white"
+    >
+      <span className={language === "es" ? "text-white" : undefined}>ES</span>
+      <span aria-hidden="true">/</span>
+      <span className={language === "en" ? "text-white" : undefined}>EN</span>
+    </button>
+  );
+}
+
 /** Indicadores del día, en una línea de 24px encima de los íconos de redes. */
 export default function IndicadoresBar() {
   const eco = useIndicadores();
+  const t = useT();
   const items = [
-    { n: "UF", v: eco && pesos(eco.uf.valor, 2) },
-    { n: "Dólar", v: eco && pesos(eco.dolar.valor, 2) },
-    { n: "Euro", v: eco && pesos(eco.euro.valor, 2) },
+    { n: t.indicadores.uf, v: eco && pesos(eco.uf.valor, 2) },
+    { n: t.indicadores.dolar, v: eco && pesos(eco.dolar.valor, 2) },
+    { n: t.indicadores.euro, v: eco && pesos(eco.euro.valor, 2) },
   ];
 
   return (
-    <div className="flex h-6 max-w-full items-center gap-3 px-1 text-[11px] font-bold tracking-[0.02em] text-white whitespace-nowrap" aria-label="Indicadores económicos del día" title="Fuente: mindicador.cl">
+    <div className="flex h-6 max-w-full items-center gap-3 px-1 text-[11px] font-bold tracking-[0.02em] text-white whitespace-nowrap" aria-label={t.indicadores.aria} title={t.indicadores.fuente}>
+      <LanguageSwitch />
+      <span aria-hidden="true" className="mr-0 h-3.5 w-px bg-white/30" />
       {items.map((it, i) => (
         <span key={it.n} className="flex items-center gap-1.5">
           {i > 0 && <span aria-hidden="true" className="mr-2.5 h-3.5 w-px bg-white/30" />}
