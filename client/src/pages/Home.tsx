@@ -326,9 +326,10 @@ export default function Home() {
             </div>
             <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
               <ContactForm />
-              <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-3">
+              {/* Videos de Katherine ocultos temporalmente a pedido del usuario */}
+              {/* <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-3">
                 {shortVideos.map((src) => <VideoShortCard key={src} src={src} />)}
-              </div>
+              </div> */}
             </div>
           </div>
         </section>
