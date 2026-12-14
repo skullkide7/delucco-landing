@@ -10,7 +10,8 @@ const seccionesEs: [string, ReactElement][] = [
       <p>
         Esta política de privacidad aplica a <b>Delucco</b>, nombre comercial de{" "}
         <b>Luco y Castro Consultores Auditores Limitada</b> (RUT 77.826.715-2), a su sitio{" "}
-        <b>delucco.cl</b>, a su portal de clientes <b>portal.delucco.cl</b>, y a la atención que
+        <b>delucco.cl</b>, a su portal de clientes <b>portal.delucco.cl</b>, al <b>conector de
+        Delucco para Claude</b>, y a la atención que
         entrega a través de WhatsApp desde el número <b>+56 9 4961 0802</b>.
       </p>
       <p>
@@ -56,6 +57,10 @@ const seccionesEs: [string, ReactElement][] = [
           Que <b>Deluquito</b>, nuestro asistente de inteligencia artificial, pueda responder tus
           preguntas sobre tu propia contabilidad — nunca sobre la de otra empresa.
         </li>
+        <li>
+          Entregar la contabilidad de tu propia empresa a Claude, cuando tú conectas y usas el
+          conector de Delucco desde tu cuenta de Claude.
+        </li>
         <li>Contactarte por consultas, cobros, o novedades de tu cuenta.</li>
         <li>Cumplir obligaciones legales y tributarias como firma de auditoría.</li>
       </ul>
@@ -84,7 +89,58 @@ const seccionesEs: [string, ReactElement][] = [
     </>,
   ],
   [
-    "5. Con quién compartimos tus datos",
+    "5. Conector de Delucco para Claude",
+    <>
+      <p>
+        Delucco ofrece un conector que permite que <b>Claude</b>, el asistente de inteligencia
+        artificial de Anthropic, PBC, consulte la contabilidad de tu empresa cuando tú lo autorizas
+        desde tu propia cuenta de Claude. Su uso es voluntario. Más información en{" "}
+        <a href="/mcp">delucco.cl/mcp</a>.
+      </p>
+      <p>
+        <b>Cómo se autoriza.</b> Al conectar, Claude te dirige a una página de Delucco donde
+        ingresas el mismo correo y clave del portal. Tu clave la valida directamente nuestro
+        proveedor de autenticación (Firebase Authentication, de Google); Delucco no la recibe ni la
+        almacena. Con esa autorización, Claude recibe una credencial de acceso temporal, que vence a
+        la hora y se renueva automáticamente mientras mantengas el conector activo, por un máximo
+        de 30 días sin uso.
+      </p>
+      <p>
+        <b>Qué información entrega el conector.</b> Solo la contabilidad de la empresa asociada a
+        tu cuenta: estado de resultados, balance, impuestos (F29 e IVA), remuneraciones, honorarios
+        y principales clientes y proveedores, junto con la razón social, el giro, el plan
+        contratado y la fecha desde la que eres cliente. El conector <b>no entrega</b> tu correo,
+        teléfono, clave, datos de pago ni condiciones comerciales con Delucco, y no permite
+        consultar la información de ninguna otra empresa. El conector es de solo lectura: no puede
+        modificar tu información ni realizar pagos o trámites en tu nombre.
+      </p>
+      <p>
+        <b>Qué hace Anthropic con tu información.</b> Cuando usas el conector, la información que
+        Claude consulta pasa a formar parte de tus conversaciones en tu cuenta de Claude. Desde ese
+        momento, su tratamiento se rige por los términos y la política de privacidad que{" "}
+        <b>tú</b> aceptaste con Anthropic para tu cuenta de Claude, no por esta política. Anthropic
+        no es un proveedor de Delucco para este servicio: es un servicio que tú contratas y al que
+        tú decides enviar tu información. Anthropic puede procesar esa información fuera de Chile.
+      </p>
+      <p>
+        <b>Qué registra Delucco.</b> Delucco no recibe ni guarda tus preguntas ni las respuestas de
+        Claude. Para seguridad y para aplicar un límite diario de uso, registramos qué consulta se
+        hizo (por ejemplo, "estado de resultados"), para qué empresa y en qué fecha y hora. Estos
+        registros se conservan por 12 meses y luego se eliminan.
+      </p>
+      <p>
+        <b>Cómo revocar la autorización.</b> Puedes desconectar el conector en cualquier momento
+        desde Configuración → Conectores en Claude. Además, la autorización se revoca
+        automáticamente si cambias tu clave del portal, si Delucco suspende o elimina tu cuenta, o
+        si tu suscripción queda con un pago pendiente (en este último caso, el conector deja de
+        entregar información hasta que se regularice). Revocar el acceso del conector no borra la
+        información que ya forma parte de tus conversaciones en Claude; para eso, debes eliminarlas
+        desde tu cuenta de Claude.
+      </p>
+    </>,
+  ],
+  [
+    "6. Con quién compartimos tus datos",
     <>
       <p>
         Para operar el portal y la atención por WhatsApp trabajamos con proveedores externos, que
@@ -92,11 +148,15 @@ const seccionesEs: [string, ReactElement][] = [
         almacenamiento en la nube, inteligencia artificial, la plataforma de mensajería de
         WhatsApp, envío de correo electrónico, y procesamiento de pagos.
       </p>
-      <p>No compartimos tus datos con nadie más, salvo que la ley nos obligue.</p>
+      <p>
+        Si usas el conector de Delucco para Claude, la contabilidad de tu empresa se entrega a
+        Anthropic <b>por tu instrucción y a tu cuenta de Claude</b>, como se explica en la sección
+        5. Fuera de ese caso, no compartimos tus datos con nadie más, salvo que la ley nos obligue.
+      </p>
     </>,
   ],
   [
-    "6. Tus derechos",
+    "7. Tus derechos",
     <>
       <p>
         Conforme a la Ley 19.628 sobre Protección de la Vida Privada, puedes pedirnos en cualquier
@@ -108,7 +168,7 @@ const seccionesEs: [string, ReactElement][] = [
     </>,
   ],
   [
-    "7. Seguridad",
+    "8. Seguridad",
     <>
       <p>
         El acceso al portal requiere clave, y cada empresa solo puede ver su propia contabilidad
@@ -119,13 +179,13 @@ const seccionesEs: [string, ReactElement][] = [
     </>,
   ],
   [
-    "8. Cambios a esta política",
+    "9. Cambios a esta política",
     <>
       <p>
         Si cambiamos esta política, actualizamos la fecha abajo. Te recomendamos revisarla de vez
         en cuando.
       </p>
-      <p className="text-sm text-[#8890c2]">Última actualización: 29 de septiembre de 2026.</p>
+      <p className="text-sm text-[#8890c2]">Última actualización: 15 de diciembre de 2026.</p>
     </>,
   ],
 ];
@@ -137,7 +197,8 @@ const seccionesEn: [string, ReactElement][] = [
       <p>
         This privacy policy applies to <b>Delucco</b>, the trade name of{" "}
         <b>Luco y Castro Consultores Auditores Limitada</b> (RUT 77.826.715-2), to its website{" "}
-        <b>delucco.cl</b>, to its client portal <b>portal.delucco.cl</b>, and to the support it
+        <b>delucco.cl</b>, to its client portal <b>portal.delucco.cl</b>, to the <b>Delucco
+        connector for Claude</b>, and to the support it
         provides over WhatsApp from the number <b>+56 9 4961 0802</b>.
       </p>
       <p>
@@ -183,6 +244,10 @@ const seccionesEn: [string, ReactElement][] = [
           Let <b>Deluquito</b>, our AI assistant, answer your questions about your own
           accounting — never another company's.
         </li>
+        <li>
+          Provide your own company's accounting to Claude, when you connect and use the Delucco
+          connector from your Claude account.
+        </li>
         <li>Contact you about inquiries, billing, or updates to your account.</li>
         <li>Comply with legal and tax obligations as an audit firm.</li>
       </ul>
@@ -208,7 +273,56 @@ const seccionesEn: [string, ReactElement][] = [
     </>,
   ],
   [
-    "5. Who we share your data with",
+    "5. Delucco connector for Claude",
+    <>
+      <p>
+        Delucco offers a connector that lets <b>Claude</b>, Anthropic, PBC's AI assistant, look up
+        your company's accounting when you authorize it from your own Claude account. Using it is
+        optional. More information at <a href="/mcp">delucco.cl/mcp</a>.
+      </p>
+      <p>
+        <b>How it is authorized.</b> When you connect, Claude sends you to a Delucco page where you
+        enter the same email and password you use for the portal. Your password is checked directly
+        by our authentication provider (Firebase Authentication, by Google); Delucco does not
+        receive or store it. With that authorization, Claude receives a temporary access credential
+        that expires after one hour and renews automatically while you keep the connector active,
+        for up to 30 days without use.
+      </p>
+      <p>
+        <b>What information the connector provides.</b> Only the accounting of the company tied to
+        your account: income statement, balance sheet, taxes (F29 and VAT), payroll, contractor
+        fees, and top customers and suppliers, along with the company name, line of business, plan
+        and client-since date. The connector <b>does not provide</b> your email, phone number,
+        password, payment details or commercial terms with Delucco, and it cannot look up any other
+        company's information. The connector is read-only: it cannot change your information or
+        make payments or filings on your behalf.
+      </p>
+      <p>
+        <b>What Anthropic does with your information.</b> When you use the connector, the
+        information Claude looks up becomes part of your conversations in your Claude account. From
+        then on, it is governed by the terms and privacy policy that <b>you</b> accepted with
+        Anthropic for your Claude account, not by this policy. Anthropic is not a Delucco provider
+        for this service: it is a service you contract and to which you choose to send your
+        information. Anthropic may process that information outside Chile.
+      </p>
+      <p>
+        <b>What Delucco logs.</b> Delucco does not receive or store your questions or Claude's
+        answers. For security and to enforce a daily usage limit, we log which lookup was made (for
+        example, "income statement"), for which company, and the date and time. These logs are kept
+        for 12 months and then deleted.
+      </p>
+      <p>
+        <b>How to revoke authorization.</b> You can disconnect the connector at any time from
+        Settings → Connectors in Claude. Authorization is also revoked automatically if you change
+        your portal password, if Delucco suspends or deletes your account, or if your subscription
+        has a pending payment (in that case, the connector stops providing information until it is
+        settled). Revoking the connector's access does not delete information that is already part
+        of your conversations in Claude; to do that, delete them from your Claude account.
+      </p>
+    </>,
+  ],
+  [
+    "6. Who we share your data with",
     <>
       <p>
         To operate the portal and WhatsApp support, we work with external providers that process
@@ -216,11 +330,15 @@ const seccionesEn: [string, ReactElement][] = [
         artificial intelligence, the WhatsApp messaging platform, email delivery, and payment
         processing.
       </p>
-      <p>We do not share your data with anyone else, unless required by law.</p>
+      <p>
+        If you use the Delucco connector for Claude, your company's accounting is provided to
+        Anthropic <b>at your instruction and to your Claude account</b>, as explained in section 5.
+        Other than that, we do not share your data with anyone else, unless required by law.
+      </p>
     </>,
   ],
   [
-    "6. Your rights",
+    "7. Your rights",
     <>
       <p>
         Under Chilean Law 19.628 on the Protection of Private Life, you can ask us at any time to
@@ -232,7 +350,7 @@ const seccionesEn: [string, ReactElement][] = [
     </>,
   ],
   [
-    "7. Security",
+    "8. Security",
     <>
       <p>
         Access to the portal requires a password, and each company can only see its own
@@ -242,10 +360,10 @@ const seccionesEn: [string, ReactElement][] = [
     </>,
   ],
   [
-    "8. Changes to this policy",
+    "9. Changes to this policy",
     <>
       <p>If we change this policy, we'll update the date below. We recommend checking it from time to time.</p>
-      <p className="text-sm text-[#8890c2]">Last updated: September 29, 2026.</p>
+      <p className="text-sm text-[#8890c2]">Last updated: December 15, 2026.</p>
     </>,
   ],
 ];
