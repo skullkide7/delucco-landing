@@ -3,6 +3,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Form from "@/pages/Form";
 import NotFound from "@/pages/NotFound";
 import Privacidad from "@/pages/Privacidad";
+import Mcp from "@/pages/Mcp";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { LanguageProvider } from "./contexts/LanguageContext";
@@ -16,6 +17,7 @@ function Router() {
       <Route path={"/"} component={Home} />
       <Route path={"/privacidad"} component={Privacidad} />
       <Route path={"/form"} component={Form} />
+      <Route path={"/mcp"} component={Mcp} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
