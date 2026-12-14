@@ -4,8 +4,8 @@ import { Link } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 // Dirección del conector MCP (función mcpDelucco del proyecto deluccoapp).
-// Cuando exista el dominio propio (mcp.delucco.cl), cambiarla SOLO acá.
-const URL_CONECTOR = "https://mcpdelucco-stmipgqtia-rj.a.run.app/mcp";
+// El hosting del portal reenvía /mcp a esa función. Si cambia, cambiarla SOLO acá.
+const URL_CONECTOR = "https://portal.delucco.cl/mcp";
 
 const EJEMPLOS_ES = [
   "¿Cómo le fue a mi empresa este año comparado con el año pasado?",
